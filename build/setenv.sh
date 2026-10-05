@@ -9,3 +9,4 @@ export PATH="${OUTDIR}/${ARCH}/bin:$PATH"
 alias m='make'
 alias ma='make all'
 alias mc='make clean'
+alias gitstat='git status'

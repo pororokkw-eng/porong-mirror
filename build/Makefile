@@ -1,0 +1,44 @@
+CC = gcc
+CFLAGS_COMMON = -Wall -Wextra -Iinclude
+CFLAGS_DEBUG = -g3 -Og
+CFLAGS_GCC = -fsanitize=address,undefined
+
+AS = as
+LD = ld
+
+DEBUG_BUILD = yes
+
+ifneq ($(CC), gcc)
+	CFLAGS_GCC = 
+endif
+
+ifneq ($(DEBUG_BUILD), yes)
+	CFLAGS_DEBUG = 
+	CFLAGS_GCC = 
+endif
+
+CFLAGS = $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_GCC)
+
+ARCH = $(shell uname -m)
+
+OUTDIR = out
+LIBDIR = $(OUTDIR)/$(ARCH)/lib
+
+all: libpomat.so test
+
+libpomat.so: include/Porong/matrix/matrix.c
+	mkdir -p $(OUTDIR)/$(ARCH)/lib
+	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $^ $(CFLAGS) -fPIC -shared
+
+test:
+	mkdir -p $(OUTDIR)/$(ARCH)/bin
+	$(CC) -o $(OUTDIR)/$(ARCH)/bin/matcalc src/test/matcalc.c $(CFLAGS) -L$(LIBDIR) -lpomat
+
+helloworld:
+	mkdir -p $(OUTDIR)/$(ARCH)/obj
+	$(AS) -o $(OUTDIR)/$(ARCH)/obj/helloworld.o src/test/helloworld.s
+	$(LD) -o $(OUTDIR)/$(ARCH)/bin/helloworld $(OUTDIR)/$(ARCH)/obj/helloworld.o
+
+clean:
+	rm -rf $(OUTDIR)
+

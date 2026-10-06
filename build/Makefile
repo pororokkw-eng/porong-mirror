@@ -24,15 +24,20 @@ ARCH = $(shell uname -m)
 OUTDIR = out
 LIBDIR = $(OUTDIR)/$(ARCH)/lib
 
-all: libpomat.so test
+all: libpomat.so libpostr.so test
 
 libpomat.so: include/Porong/matrix/matrix.c
+	mkdir -p $(OUTDIR)/$(ARCH)/lib
+	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $^ $(CFLAGS) -fPIC -shared
+
+libpostr.so: include/Porong/string/string.c
 	mkdir -p $(OUTDIR)/$(ARCH)/lib
 	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $^ $(CFLAGS) -fPIC -shared
 
 test:
 	mkdir -p $(OUTDIR)/$(ARCH)/bin
 	$(CC) -o $(OUTDIR)/$(ARCH)/bin/matcalc src/test/matcalc.c $(CFLAGS) -L$(LIBDIR) -lpomat
+	$(CC) -o $(OUTDIR)/$(ARCH)/bin/strtest src/test/strtest.c $(CFLAGS) -L$(LIBDIR) -lpomat -lpostr
 
 helloworld:
 	mkdir -p $(OUTDIR)/$(ARCH)/obj

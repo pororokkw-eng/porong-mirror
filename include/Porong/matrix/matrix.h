@@ -12,6 +12,8 @@ struct PORONG_TYPE_MATRIX{
 
 TypeMat Mat(size_t rows, size_t cols);
 
+int ResizeMat(TypeMat*A,
+		size_t rows, size_t cols);
 int SetElementMat(TypeMat*A,
 		size_t row, size_t col, double value);
 

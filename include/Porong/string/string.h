@@ -11,7 +11,7 @@ typedef struct PORONG_TYPE_STRING TypeStr;
 
 struct PORONG_TYPE_STRING{
 	size_t length;
-	int*value;
+	char*value;
 };
 
 TypeStr Str(const char*const string);

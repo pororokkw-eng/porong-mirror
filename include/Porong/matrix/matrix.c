@@ -67,33 +67,28 @@ int ScaleMat(double k, TypeMat*A){
 		*(A->elements +i)*= k;
 	return 0;
 }
-int MulMat(TypeMat*A, TypeMat*B){
+int MulMat(TypeMat*C, TypeMat*A, TypeMat*B){
 	if(!A || !A->elements) return 1;
 	if(!B || !B->elements) return 2;
+	if(!C || !C->elements) return 3;
 	if(A->cols != B->rows) return 5;
 
-	TypeMat T= Mat(A->rows, B->cols);
-	if(!T.elements) return 11;
+	size_t rowC= A->rows, colC= B->cols;
+	double*tmpC= realloc(C->elements, sizeof(double)*rowC*colC);
+	if(!tmpC) return 11;
+	C->elements= tmpC;
 
-	for(size_t i=0;i<(T.rows)*(T.cols);i++){
-		T.elements[i]= 0.0;
+	for(size_t i=0;i<rowC*colC;i++){
+		C->elements[i]= 0.0;
 		for(size_t j=0;j<(A->cols);j++){
-			size_t rowA= (i)/(T.cols);
-			size_t colB= (i)%(T.rows);
+			size_t rowA= (i)/(colC);
+			size_t colB= (i)%(rowC);
 			double elemA= *(A->elements +rowA*(A->cols) +j);
 			double elemB= *(B->elements +j*(B->cols) +colB);
-			T.elements[i]+= elemA*elemB;
+			C->elements[i]+= elemA*elemB;
 		}
 	}
 
-	double*tmpA= realloc(A->elements, sizeof(double)*(T.rows)*(T.cols));
-	if(!tmpA){
-		FreeMat(&T); return 11;}
-	A->elements= tmpA;
-	A->rows= T.rows; A->cols= T.cols;
-	memcpy(A->elements, T.elements, sizeof(double)*(T.rows)*(T.cols));
-
-	FreeMat(&T);
 	return 0;
 }
 int TransMat(TypeMat*A){
@@ -121,23 +116,23 @@ int ExchangeMatRows(TypeMat*A,
 		size_t row1, size_t row2){
 	if(!A || !A->elements) return 1;
 	if(row1 >= A->rows || row2 >= A->rows) return 5;
-	printf("\nE[%zu, %zu]\n", row1, row2);
+	//printf("\nE[%zu, %zu]\n", row1, row2);
 	for(size_t col=0;col<(A->cols);col++){
 		double*r1= A->elements +row1*(A->cols);
 		double*r2= A->elements +row2*(A->cols);
 		__SWAP_DBL(r1+col, r2+col);
 	}
-	PrintMat(A);
+	//PrintMat(A);
 	return 0;
 }
 int ScaleMatRow(TypeMat*A, 
 		size_t row, double k){
 	if(!A || !A->elements) return 1;
 	if(row >= A->rows) return 5;
-	printf("\nE[%zu](%lf)\n", row, k);
+	//printf("\nE[%zu](%lf)\n", row, k);
 	for(size_t col=0;col<(A->cols);col++)
 		*(A->elements +row*(A->cols) +col)*= k;
-	PrintMat(A);
+	//PrintMat(A);
 	return 0;
 }
 int ScaleAddMatRow(TypeMat*A,
@@ -145,54 +140,53 @@ int ScaleAddMatRow(TypeMat*A,
 	if(!A || !A->elements) return 1;
 	if(rowd >= A->rows || rows >= A->rows) return 5;
 	if(rowd == rows) return 5;
-	printf("\nE[%zu, %zu](%lf)\n", rowd, rows, k);
+	//printf("\nE[%zu, %zu](%lf)\n", rowd, rows, k);
 	for(size_t col=0;col<(A->cols);col++){
 		*(A->elements +rowd*(A->cols) +col)+= 
 			k**(A->elements +rows*(A->cols) +col);
 	}
-	PrintMat(A);
+	//PrintMat(A);
 	return 0;
 }
 double DetMat(TypeMat*A){
 	if(!A || !A->elements) return NAN;
 	if(A->rows != A->cols) return NAN;
-	size_t count=0;
 	double det= 1.0;
-	size_t cols= A->cols, rows= A->rows;
 	size_t pivot_idx= 0;
-	size_t pivot_row= 0;
+	size_t rows= A->rows, cols= A->cols;
 	size_t current_row= 0;
-	double C= *(A->elements +cols);
-	double K=1.0;
-	while(1){
-		count++;
-		printf("\nCOUNT: %zu\n", count);
-		bool flag= 0;
-		if(pivot_idx+1 >= rows*cols) break;
-		pivot_row= pivot_idx/cols;
-		if(current_row >= rows){
-			pivot_idx= pivot_idx+cols+1;
-			current_row= pivot_row;
-			C= *(A->elements +(pivot_row+1)*(cols) +pivot_row);
-			flag= 1;
-			//printf("(IN) C == %lf\n", C);
-		}
-		double current_element= *(A->elements +current_row*(cols) +pivot_row);
-		double k= C/current_element;
-		ScaleMatRow(A, current_row, -k);
-		ScaleAddMatRow(A, current_row, pivot_row, 1.0); current_row++;
-		//printf("(OUT) C == %lf\n", C);
-		//printf("(OUT) current_element == %lf\n", current_element);
-		//printf("(OUT) k == %lf\n", k);
-		K*= k;
-		if(!flag) current_row++;
+	for(size_t count=0;count<(rows*cols-rows)/2;count++){
+		size_t pivot_row= pivot_idx/cols;
+		if(pivot_row+current_row+1 >= rows){
+			current_row= 1;
+			pivot_idx+= cols; pivot_idx++;
+			pivot_row= pivot_idx/cols;}
+		else current_row++;
+		double P= *(A->elements +pivot_idx);
+		double C= *(A->elements +pivot_idx +current_row*cols);
+		double k= C/P;
+		ScaleMatRow(A, pivot_row, -k);	det/=(-k);
+		ScaleAddMatRow(A, pivot_row +current_row, pivot_row, 1.0);
 	}
 	pivot_idx= 0;
 	for(size_t count=0;count<rows;count++){
-		double pivot_element= *(A->elements +pivot_idx);
-		double k= 1.0/pivot_element;
-		ScaleMatRow(A, count, k);
+		double P= *(A->elements +pivot_idx);
+		ScaleMatRow(A, count, 1.0/P);	det/=(1.0/P);
+		pivot_idx= pivot_idx +cols+1;
 	}
+	pivot_idx= rows*cols-1;
+	current_row= 0;
+	for(size_t count=0;count<(rows*cols-rows)/2;count++){
+		size_t pivot_row= pivot_idx/cols;
+		if(pivot_row-current_row <= 0){
+			current_row= 1;
+			pivot_idx-= cols; pivot_idx--;
+			pivot_row= pivot_idx/cols;}
+		else current_row++;
+		double k= *(A->elements +pivot_idx -current_row*cols);
+		ScaleAddMatRow(A, pivot_row -current_row, pivot_row, -k);
+	}
+	if(isnan(det)) return 0.0;
 	return det;
 }
 

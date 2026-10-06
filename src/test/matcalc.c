@@ -1,28 +1,46 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 #include "Porong/matrix/matrix.h"
 
 int main(void){
-	TypeMat A= Mat(3,3);
+	srand(time(NULL));
 
-	SetElementMat(&A, 0,0, 4);
-	SetElementMat(&A, 0,1, 1);
-	SetElementMat(&A, 0,2, 6);
+	TypeMat A= Mat(2,3);
+	TypeMat B= Mat(3,4);
+	TypeMat C= Mat(2,4);
 
-	SetElementMat(&A, 1,0, 7);
-	SetElementMat(&A, 1,1, 2);
-	SetElementMat(&A, 1,2, 5);
-
-	SetElementMat(&A, 2,0, 3);
-	SetElementMat(&A, 2,1, 9);
-	SetElementMat(&A, 2,2, 7);
+	for(int i=0;i<2*3;i++)
+		SetElementMat(&A, i/3,i%3, rand()%6);
+	for(int i=0;i<3*4;i++)
+		SetElementMat(&B, i/4,i%4, rand()%12);
 
 	PrintMat(&A);
+	PrintMat(&B);
 
-	DetMat(&A);
-	PrintMat(&A);
+	MulMat(&C, &A,&B);
+	PrintMat(&C);
 
 	FreeMat(&A);
+	FreeMat(&B);
+	FreeMat(&C);
+
+	TypeMat M1= Mat(10,1000);
+	TypeMat M2= Mat(1000,1000);
+	TypeMat M3= Mat(10,1000);
+
+	for(int i=0;i<10*1000;i++)
+		SetElementMat(&M1, i/10,i%1000, (double)rand()/RAND_MAX);
+	for(int i=0;i<1000*1000;i++)
+		SetElementMat(&M2, i/1000,i%1000, (double)rand()/RAND_MAX);
+
+	MulMat(&M3, &M1,&M2);
+	PrintMat(&M3);
+
+	FreeMat(&M1);
+	FreeMat(&M2);
+	FreeMat(&M3);
 
 	return 0;
 }

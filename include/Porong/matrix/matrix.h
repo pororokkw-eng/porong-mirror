@@ -20,7 +20,7 @@ int PrintMat(TypeMat*A);
 int AddMat(TypeMat*A, TypeMat*B);
 int SubMat(TypeMat*A, TypeMat*B);
 int ScaleMat(double k, TypeMat*A);
-int MulMat(TypeMat*A, TypeMat*B);
+int MulMat(TypeMat*C, TypeMat*A, TypeMat*B);
 int TransMat(TypeMat*A);
 int ExchangeMatRows(TypeMat*A,
 		size_t row1, size_t row2);

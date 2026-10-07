@@ -25,12 +25,13 @@ int ChangeStr(TypeStr*S, const char*const string){
 int Str2Mat(TypeMat*M, TypeStr*S){
 	if(!S || !S->value) return 1;
 	if(!M || !M->elements) return 2;
-	double*tmpM= realloc(M->elements, sizeof(double)*((S->length)+1));
+	double*tmpM= realloc(M->elements, sizeof(double)*((S->length)+2));
 	if(!tmpM) return 11;
 	M->elements= tmpM; M->cols= S->length+1; M->rows= 1;
 	SetElementMat(M, 0,0, 1.0);
 	for(size_t i=0;i<(S->length);i++)
 		SetElementMat(M, 0,i+1, *(S->value +i));
+	SetElementMat(M, 0,(S->length), 0.0);
 	return 0;
 }
 

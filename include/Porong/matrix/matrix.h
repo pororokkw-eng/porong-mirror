@@ -19,11 +19,11 @@ int SetElementMat(TypeMat*A,
 
 int PrintMat(TypeMat*A);
 
-int AddMat(TypeMat*A, TypeMat*B);
-int SubMat(TypeMat*A, TypeMat*B);
-int ScaleMat(double k, TypeMat*A);
+int AddMat(TypeMat*C, TypeMat*A, TypeMat*B);
+int SubMat(TypeMat*C, TypeMat*A, TypeMat*B);
+int ScaleMat(TypeMat*C, double k, TypeMat*A);
 int MulMat(TypeMat*C, TypeMat*A, TypeMat*B);
-int TransMat(TypeMat*A);
+int TransMat(TypeMat*C, TypeMat*A);
 int ExchangeMatRows(TypeMat*A,
 		size_t row1, size_t row2);
 int ScaleMatRow(TypeMat*A, 

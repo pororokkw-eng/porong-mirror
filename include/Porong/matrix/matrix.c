@@ -22,6 +22,24 @@ TypeMat Mat(size_t rows, size_t cols){
 	return A;
 }
 
+int ResizeMat(TypeMat*A,
+		size_t rows, size_t cols){
+	if(!A || !A->elements) return 1;
+	if(rows == A->rows && cols == A->cols) return 0;
+	TypeMat T= Mat(rows, cols);
+	for(size_t i=0;i<rows*cols;i++){
+		double item= *(A->elements +(i/cols)*(A->rows) +(i%cols));
+		SetElementMat(&T, i/cols, i%cols, item);
+	}
+	double*tmpA= realloc(A->elements, sizeof(double)*rows*cols);
+	if(!tmpA){
+		FreeMat(&T); return 11;}
+	A->elements= tmpA;
+	memcpy(A->elements, T.elements, sizeof(double)*rows*cols);
+	A->rows= rows; A->cols= cols;
+	FreeMat(&T);
+	return 0;
+}
 int SetElementMat(TypeMat*A, size_t row, size_t col, double value){
 	if(!A || !A->elements) return 1;
 	if(row >= A->rows || col >= A->cols) return 5;
@@ -45,26 +63,32 @@ int PrintMat(TypeMat*A){
 	return 0;
 }
 
-int AddMat(TypeMat*A, TypeMat*B){
+int AddMat(TypeMat*C, TypeMat*A, TypeMat*B){
 	if(!A || !A->elements) return 1;
 	if(!B || !B->elements) return 2;
+	if(!C || !C->elements) return 3;
 	if(A->rows != B->rows || A->cols != B->cols) return 5;
+	if(ResizeMat(C, A->rows, A->cols)) return 11;
 	for(size_t i=0;i<(A->rows)*(A->cols);i++)
-		*(A->elements +i)+= *(B->elements +i);
+		*(C->elements +i)= *(A->elements +i) + *(B->elements +i);
 	return 0;
 }
-int SubMat(TypeMat*A, TypeMat*B){
+int SubMat(TypeMat*C, TypeMat*A, TypeMat*B){
 	if(!A || !A->elements) return 1;
 	if(!B || !B->elements) return 2;
+	if(!C || !C->elements) return 3;
 	if(A->rows != B->rows || A->cols != B->cols) return 5;
+	if(ResizeMat(C, A->rows, A->cols)) return 11;
 	for(size_t i=0;i<(A->rows)*(A->cols);i++)
-		*(A->elements +i)-= *(B->elements +i);
+		*(C->elements +i)= *(A->elements +i) - *(B->elements +i);
 	return 0;
 }
-int ScaleMat(double k, TypeMat*A){
+int ScaleMat(TypeMat*C, double k, TypeMat*A){
 	if(!A || !A->elements) return 1;
+	if(!C || !C->elements) return 3;
+	if(ResizeMat(C, A->rows, A->cols)) return 11;
 	for(size_t i=0;i<(A->rows)*(A->cols);i++)
-		*(A->elements +i)*= k;
+		*(C->elements +i)= k * *(A->elements +i);
 	return 0;
 }
 int MulMat(TypeMat*C, TypeMat*A, TypeMat*B){
@@ -72,11 +96,8 @@ int MulMat(TypeMat*C, TypeMat*A, TypeMat*B){
 	if(!B || !B->elements) return 2;
 	if(!C || !C->elements) return 3;
 	if(A->cols != B->rows) return 5;
-
 	size_t rowC= A->rows, colC= B->cols;
-	double*tmpC= realloc(C->elements, sizeof(double)*rowC*colC);
-	if(!tmpC) return 11;
-	C->elements= tmpC;
+	if(ResizeMat(C, rowC, colC)) return 11;
 
 	for(size_t i=0;i<rowC*colC;i++){
 		C->elements[i]= 0.0;
@@ -85,31 +106,23 @@ int MulMat(TypeMat*C, TypeMat*A, TypeMat*B){
 			size_t colB= (i)%(rowC);
 			double elemA= *(A->elements +rowA*(A->cols) +j);
 			double elemB= *(B->elements +j*(B->cols) +colB);
-			C->elements[i]+= elemA*elemB;
+			*(C->elements +i)+= elemA*elemB;
 		}
 	}
 
 	return 0;
 }
-int TransMat(TypeMat*A){
+int TransMat(TypeMat*C, TypeMat*A){
 	if(!A || !A->elements) return 1;
-	TypeMat T= Mat(A->cols, A->rows);
-	if(!T.elements) return 11;
+	if(!C || !C->elements) return 3;
+	if(ResizeMat(C, A->cols, A->rows)) return 11;
 
-	for(size_t row=0;row<(T.rows);row++){
-		for(size_t col=0;col<(T.cols);col++)
-			T.elements[row*(T.cols) +col]=
+	for(size_t row=0;row<(C->rows);row++){
+		for(size_t col=0;col<(C->cols);col++)
+			C->elements[row*(C->cols) +col]=
 				*(A->elements +col*(A->cols) +row);
 	}
 
-	double*tmpA= realloc(A->elements, sizeof(double)*(T.rows)*(T.cols));
-	if(!tmpA){
-		FreeMat(&T); return 11;}
-	A->elements= tmpA;
-	A->rows= T.rows; A->cols= T.cols;
-	memcpy(A->elements, T.elements, sizeof(double)*(T.rows)*(T.cols));
-
-	FreeMat(&T);
 	return 0;
 }
 int ExchangeMatRows(TypeMat*A,

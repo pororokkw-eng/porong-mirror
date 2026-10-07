@@ -26,21 +26,5 @@ int main(void){
 	FreeMat(&B);
 	FreeMat(&C);
 
-	TypeMat M1= Mat(10,1000);
-	TypeMat M2= Mat(1000,1000);
-	TypeMat M3= Mat(10,1000);
-
-	for(int i=0;i<10*1000;i++)
-		SetElementMat(&M1, i/10,i%1000, (double)rand()/RAND_MAX);
-	for(int i=0;i<1000*1000;i++)
-		SetElementMat(&M2, i/1000,i%1000, (double)rand()/RAND_MAX);
-
-	MulMat(&M3, &M1,&M2);
-	PrintMat(&M3);
-
-	FreeMat(&M1);
-	FreeMat(&M2);
-	FreeMat(&M3);
-
 	return 0;
 }

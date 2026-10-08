@@ -3,6 +3,8 @@ CFLAGS_COMMON = -Wall -Wextra -Iinclude
 CFLAGS_DEBUG = -g3 -Og
 CFLAGS_GCC = -fsanitize=address,undefined
 
+CC_CPP = g++
+
 CFLAGS_CUDA = -L/usr/local/cuda/lib64 -lcudart
 
 NVCC = nvcc
@@ -28,23 +30,15 @@ ARCH = $(shell uname -m)
 OUTDIR = out
 LIBDIR = $(OUTDIR)/$(ARCH)/lib
 
-all: libpomat.so libpostr.so test
+all: libpomat.so test
 
-libpomat.so: include/Porong/matrix/matrix.c
-	mkdir -p $(OUTDIR)/$(ARCH)/obj
-	$(NVCC) -o $(OUTDIR)/$(ARCH)/obj/matcuda.o -c include/Porong/matrix/matrix.cu
+libpomat.so: include/Porong/matrix/matrix.cpp
 	mkdir -p $(OUTDIR)/$(ARCH)/lib
-	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $^ $(CFLAGS) -fPIC -shared
-
-libpostr.so: include/Porong/string/string.c
-	mkdir -p $(OUTDIR)/$(ARCH)/lib
-	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $^ $(CFLAGS) -fPIC -shared
+	$(CC_CPP) -o $(OUTDIR)/$(ARCH)/lib/$@ $^ $(CFLAGS) -fPIC -shared
 
 test:
 	mkdir -p $(OUTDIR)/$(ARCH)/bin
-	$(CC) -o $(OUTDIR)/$(ARCH)/bin/matcalc src/test/matcalc.c $(CFLAGS) -L$(LIBDIR) -lpomat
-	$(CC) -o $(OUTDIR)/$(ARCH)/bin/strtest src/test/strtest.c $(CFLAGS) -L$(LIBDIR) -lpomat -lpostr
-	$(CC) -o $(OUTDIR)/$(ARCH)/bin/porong-gputest src/test/porong-gputest.c $(OUTDIR)/$(ARCH)/obj/matcuda.o $(CFLAGS) -L$(LIBDIR) -lpomat $(CFLAGS_CUDA)
+	$(CC_CPP) -o $(OUTDIR)/$(ARCH)/bin/matcalc src/test/matcalc.cpp $(CFLAGS) -L$(LIBDIR) -lpomat
 
 helloworld:
 	mkdir -p $(OUTDIR)/$(ARCH)/obj
@@ -54,3 +48,7 @@ helloworld:
 clean:
 	rm -rf $(OUTDIR)
 
+old:
+	mkdir -p $(OUTDIR)/$(ARCH)/obj
+	$(NVCC) -o $(OUTDIR)/$(ARCH)/obj/matcuda.o -c include/Porong/matrix/matrix.cu
+	$(CC) -o $(OUTDIR)/$(ARCH)/bin/porong-gputest src/test/porong-gputest.c $(OUTDIR)/$(ARCH)/obj/matcuda.o $(CFLAGS) -L$(LIBDIR) -lpomat $(CFLAGS_CUDA)

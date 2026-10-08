@@ -14,3 +14,5 @@ extern "C" void launch_helloKernel(void){
 	helloKernel<<<1, 4>>>();
 	cudaDeviceSynchronize();
 }
+
+#endif

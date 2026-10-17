@@ -77,12 +77,14 @@ namespace Porong{
 			}
 
 			friend std::ostream& operator<<(std::ostream& os, const Mat& M){
+				os <<"(mat) [\n";
 				for(size_t row=0; row<(M.rows); row++){
 					os <<"\t[ ";
 					for(size_t col=0; col<(M.cols); col++)
 						os <<M.data[row][col] <<"\t";
 					os <<" ]\n";
 				}
+				os <<"]\n";
 				return os;
 			}
 

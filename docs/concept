@@ -1,0 +1,35 @@
+
+ #################
+   C O N C E P T  
+ #################
+
+[Overview]
+	The project has the following 4 directions.
+
+	(A) State Machine.
+	(B) Only the initial state A and the final(dst) state B are given.
+	(C) Finding the function A -> B.
+	(D) When the state A and/or B is changed, the function should also be changed.
+
+[Flow]
+	The project has the following flow.
+
+	<1> Evaluation
+		<1.1> Get current state.
+		<1.2> Get current context.
+		<1.3> Get current needs.
+		<1.4> Set goal state.
+	<2> Search
+		<2.1> Limit the search space into the available ones in the state.
+		<2.2> Limit the search space into the available ones in the context.
+		<2.3> Find the best, the most efficient method in the search space.
+			*NOTE: The best method is what gives the most closest state to the goal.
+	<3> Prediction
+		<3.1> Predict the state and context of when the found method is executed.
+		<3.2> If the result has no problem, go to the step 4.
+			Else, go to the step 2.
+	<4> Execution
+		<4.1> Execute it.
+		<4.2> Go to the step 1.
+
+

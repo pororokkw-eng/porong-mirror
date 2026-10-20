@@ -30,7 +30,7 @@ all: libpotypes.so
 
 libpotypes.so: $(OBJS)
 	mkdir -p $(OUTDIR)/$(ARCH)/lib
-	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $(CFLAGS) -shared $(OBJS)
+	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $(CFLAGS) -shared $(OBJS) -lm
 
 $(OUTDIR)/$(ARCH)/objs/%.o: include/%.c
 	mkdir -p $(OUTDIR)/$(ARCH)/objs

@@ -22,6 +22,19 @@
 			},
 			"problemMatcher": []
 		},
+				{
+			"label": "Build test units : make tests",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"tests"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
 		{
 			"label": "Target-specific build : make ___",
 			"type": "shell",

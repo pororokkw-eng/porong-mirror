@@ -6,6 +6,7 @@
 
 #include <stdlib.h>
 #include <math.h>
+#include <stdio.h>
 
 typedef struct PORONG_TYPE_STATE_PRIVATE StatePrivate;
 

@@ -21,19 +21,27 @@ CFLAGS = $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZER)
 OUTDIR = out
 ARCH = $(shell uname -m)
 
+OBJDIR = $(OUTDIR)/$(ARCH)/obj
+LIBDIR = $(OUTDIR)/$(ARCH)/lib
+BINDIR = $(OUTDIR)/$(ARCH)/bin
+
 SRCS = $(wildcard include/*.c)
-OBJS = $(patsubst include/%.c, $(OUTDIR)/$(ARCH)/objs/%.o, $(SRCS))
+OBJS = $(patsubst include/%.c, $(OBJDIR)/%.o, $(SRCS))
 
 .PHONY: all clean
 
 all: libpotypes.so
 
-libpotypes.so: $(OBJS)
-	mkdir -p $(OUTDIR)/$(ARCH)/lib
-	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $(CFLAGS) -shared $(OBJS) -lm
+tests: libpotypes.so
+	mkdir -p $(BINDIR)
+	$(CC) -o $(BINDIR)/hello-state $(CFLAGS) -L$(LIBDIR) -lpotypes src/test/hello-state.c
 
-$(OUTDIR)/$(ARCH)/objs/%.o: include/%.c
-	mkdir -p $(OUTDIR)/$(ARCH)/objs
+libpotypes.so: $(OBJS)
+	mkdir -p $(LIBDIR)
+	$(CC) -o $(LIBDIR)/$@ $(CFLAGS) -shared $(OBJS) -lm
+
+$(OBJDIR)/%.o: include/%.c
+	mkdir -p $(OBJDIR)
 	$(CC) -o $@ $< $(CFLAGS) -c -fPIC
 
 clean:

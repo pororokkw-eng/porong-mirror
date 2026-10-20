@@ -6,7 +6,62 @@
 		{
 			"label": "Make for Bear",
 			"type": "shell",
-			"command": "bear -- make"
+			"command": "make clean && bear -- make",
+			"problemMatcher": []
+		},
+		{
+			"label": "Build all : make all",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"all"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Target-specific build : make ___",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"${input:makeTargetManualInput}"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean out dir : make clean",
+			"type": "shell",
+			"command": "make",
+			"args": [
+				"clean"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Execute current file",
+			"type": "shell",
+			"command": "chmod +x '${file}' && '${file}'",
+			"args": [
+				"${input:execArgs"
+			],
+			"problemMatcher": []
+		}
+	],
+	"inputs": [
+		{
+			"id": "makeTargetManualInput",
+			"type": "promptString",
+			"description": "Type target name to make. (default: all)",
+			"default": "all"
+		},
+		{
+			"id": "execArgs",
+			"type": "promptString",
+			"description": "Type arguments to pass. (Empty if there is no argument to pass.)",
+			"default": ""
 		}
 	]
 }

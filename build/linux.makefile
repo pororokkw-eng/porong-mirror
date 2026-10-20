@@ -21,5 +21,7 @@ CFLAGS = $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZER)
 OUTDIR = out
 ARCH = $(shell uname -m)
 
+all: clean
+
 clean:
 	rm -rf $(OUTDIR)

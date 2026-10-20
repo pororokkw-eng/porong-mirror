@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "file": "include/dict.c",
+    "arguments": [
+      "gcc",
+      "-o",
+      "out/aarch64/objs/dict.o",
+      "include/dict.c",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC"
+    ],
+    "directory": "/data/data/com.termux/files/home/repo/porong",
+    "output": "out/aarch64/objs/dict.o"
+  }
+]

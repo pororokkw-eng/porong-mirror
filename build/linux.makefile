@@ -21,7 +21,20 @@ CFLAGS = $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZER)
 OUTDIR = out
 ARCH = $(shell uname -m)
 
-all: clean
+SRCS = $(wildcard include/*.c)
+OBJS = $(patsubst include/%.c, $(OUTDIR)/$(ARCH)/objs/%.o, $(SRCS))
+
+.PHONY: all clean
+
+all: libpotypes.so
+
+libpotypes.so: $(OBJS)
+	mkdir -p $(OUTDIR)/$(ARCH)/lib
+	$(CC) -o $(OUTDIR)/$(ARCH)/lib/$@ $(CFLAGS) -shared $(OBJS)
+
+$(OUTDIR)/$(ARCH)/objs/%.o: include/%.c
+	mkdir -p $(OUTDIR)/$(ARCH)/objs
+	$(CC) -o $@ $< $(CFLAGS) -c -fPIC
 
 clean:
 	rm -rf $(OUTDIR)

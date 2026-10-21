@@ -115,8 +115,7 @@ static char*grep(String*this, const char*const str){
 	if(!str) return NULL;
 	while(*cursor){
 		if(!strncmp(cursor, str, strlen(str))){
-			cursor++;
-			return (cursor-1);}
+			return (cursor++);}
 		cursor++;
 	}
 	return NULL;

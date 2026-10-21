@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
+#include <stdio.h>
 
 typedef struct PORONG_TYPE_LIST_PRIVATE ListPrivate;
 

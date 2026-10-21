@@ -110,11 +110,13 @@ static int cp(String*this, String*dst){
 	return 0;
 }
 static char*grep(String*this, const char*const str){
-	if(!this || !this->private || !this->private->value) return NULL;
+	static char*cursor= NULL;
+	if(this && this->private && this->private->value) cursor= (this->private->value);
 	if(!str) return NULL;
 	for(size_t i=0; i<(this->private->length)-strlen(str); i++){
-		if(!strncmp(this->private->value +i, str, strlen(str)))
-			return (this->private->value +i);
+		if(!strncmp(cursor, str, strlen(str)))
+			return cursor;
+		cursor++;
 	}
 	return NULL;
 }

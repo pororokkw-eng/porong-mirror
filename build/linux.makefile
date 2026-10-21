@@ -35,6 +35,7 @@ all: libpotypes.so
 tests: libpotypes.so
 	mkdir -p $(BINDIR)
 	$(CC) -o $(BINDIR)/hello-state $(CFLAGS) -L$(LIBDIR) -lpotypes src/test/hello-state.c
+	$(CC) -o $(BINDIR)/hello-string $(CFLAGS) -L$(LIBDIR) -lpotypes src/test/hello-string.c
 
 libpotypes.so: $(OBJS)
 	mkdir -p $(LIBDIR)

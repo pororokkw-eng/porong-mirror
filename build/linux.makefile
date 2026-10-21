@@ -35,6 +35,7 @@ all: libpotypes.so
 tests: libpotypes.so
 	mkdir -p $(BINDIR)
 	$(CC) -o $(BINDIR)/hello-dict $(CFLAGS) -L$(LIBDIR) -lpotypes src/test/hello-dict.c
+	$(CC) -o $(BINDIR)/hello-list $(CFLAGS) -L$(LIBDIR) -lpotypes src/test/hello-list.c
 	$(CC) -o $(BINDIR)/hello-string $(CFLAGS) -L$(LIBDIR) -lpotypes src/test/hello-string.c
 
 libpotypes.so: $(OBJS)

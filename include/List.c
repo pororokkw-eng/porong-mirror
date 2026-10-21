@@ -73,9 +73,11 @@ static int push(List*this, const double value){
 static int rm(List*this, const size_t idx){
 	if(!this || !this->private || !this->private->items) return 1;
 	if(idx >= (this->private->length)) return 5;
-	memmove(this->private->items+idx, this->private->items+idx+1, this->private->length-idx);
+	for(size_t i=idx; i<(this->private->length-1); i++){
+		this->private->items[i]= this->private->items[i+1];}
 	double*tmp= realloc(this->private->items, sizeof(double)*(this->private->length-1));
 	if(!tmp) return 11;
+	(this->private->items)= tmp;
 	this->private->length--;
 	return 0;
 }

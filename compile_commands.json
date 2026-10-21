@@ -1,11 +1,11 @@
 [
   {
-    "file": "include/dict.c",
+    "file": "include/Pair.c",
     "arguments": [
       "gcc",
       "-o",
-      "out/aarch64/objs/dict.o",
-      "include/dict.c",
+      "out/aarch64/obj/Pair.o",
+      "include/Pair.c",
       "-Wall",
       "-Wextra",
       "-Werror",
@@ -17,15 +17,15 @@
       "-fPIC"
     ],
     "directory": "/data/data/com.termux/files/home/repo/porong",
-    "output": "out/aarch64/objs/dict.o"
+    "output": "out/aarch64/obj/Pair.o"
   },
   {
-    "file": "include/state.c",
+    "file": "include/State.c",
     "arguments": [
       "gcc",
       "-o",
-      "out/aarch64/objs/state.o",
-      "include/state.c",
+      "out/aarch64/obj/State.o",
+      "include/State.c",
       "-Wall",
       "-Wextra",
       "-Werror",
@@ -37,6 +37,26 @@
       "-fPIC"
     ],
     "directory": "/data/data/com.termux/files/home/repo/porong",
-    "output": "out/aarch64/objs/state.o"
+    "output": "out/aarch64/obj/State.o"
+  },
+  {
+    "file": "include/String.c",
+    "arguments": [
+      "gcc",
+      "-o",
+      "out/aarch64/obj/String.o",
+      "include/String.c",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC"
+    ],
+    "directory": "/data/data/com.termux/files/home/repo/porong",
+    "output": "out/aarch64/obj/String.o"
   }
 ]

@@ -21,6 +21,7 @@ struct PORONG_TYPE_LIST_VTABLE{
 	int(*clear)(List*this);
 	int(*cp)(List*this, List*dst);
 	int(*ls)(List*this);
+	int(*sort)(List*this);
 };
 
 List newList(void);

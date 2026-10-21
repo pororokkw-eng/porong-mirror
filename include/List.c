@@ -20,6 +20,7 @@ static int rm(List*this, const size_t idx);
 static int clear(List*this);
 static int cp(List*this, List*dst);
 static int ls(List*this);
+static int sort(List*this);
 
 static void destroy(List*this);
 
@@ -31,7 +32,8 @@ static ListVtable vtable= {
 	.rm= rm,
 	.clear= clear,
 	.cp= cp,
-	.ls= ls
+	.ls= ls,
+	.sort= sort
 };
 
 List newList(void){
@@ -104,6 +106,10 @@ static int ls(List*this){
 	for(size_t i=0; i<(this->private->length); i++){
 		printf("%zu : %lf \n", i, (this->private->items[i]));
 	}
+	return 0;
+}
+static int sort(List*this){
+	if(!this || !this->private || !this->private->items) return 1;
 	return 0;
 }
 

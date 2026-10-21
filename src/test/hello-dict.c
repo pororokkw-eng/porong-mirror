@@ -1,5 +1,5 @@
-#ifndef PORONG_STATE_H
-#include "State.h"
+#ifndef PORONG_DICT_H
+#include "Dict.h"
 #endif
 
 int main(void){

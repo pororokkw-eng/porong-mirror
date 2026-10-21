@@ -1,5 +1,5 @@
-#ifndef PORONG_STATE_H
-#define PORONG_STATE_H
+#ifndef PORONG_DICT_H
+#define PORONG_DICT_H
 
 #include <stddef.h>
 

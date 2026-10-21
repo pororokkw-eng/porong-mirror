@@ -22,6 +22,7 @@ int main(void){
 	printf("pororo (cp) = %s\n", pororo.vtable->get(&pororo));
 	hello.vtable->set(&hello, "My name is Pororo! What\'s your name?");
 	printf("\'name\' (grep) = %s\n", hello.vtable->grep(&hello, "name"));
+	printf("\'name\' (grep) = %s\n", hello.vtable->grep(NULL, "name"));
 	hello.destroy(&hello);
 	pororo.destroy(&pororo);
 	return 0;

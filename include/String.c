@@ -2,7 +2,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <stdio.h>
 
 typedef struct PORONG_TYPE_STRING_PRIVATE StringPrivate;
 
@@ -114,8 +113,7 @@ static char*grep(String*this, const char*const str){
 	static char*cursor= NULL;
 	if(this && this->private && this->private->value) cursor= (this->private->value);
 	if(!str) return NULL;
-	for(size_t i=0; i<(strlen(cursor)-strlen(str)); i++){
-		printf("%s\n", cursor);
+	while(*cursor){
 		if(!strncmp(cursor, str, strlen(str))){
 			cursor++;
 			return (cursor-1);}

@@ -113,7 +113,7 @@ static char*grep(String*this, const char*const str){
 	static char*cursor= NULL;
 	if(this && this->private && this->private->value) cursor= (this->private->value);
 	if(!str) return NULL;
-	for(size_t i=0; i<(this->private->length)-strlen(str); i++){
+	for(size_t i=0; i<(strlen(cursor)-strlen(str)); i++){
 		if(!strncmp(cursor, str, strlen(str)))
 			return cursor;
 		cursor++;

@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 #include <math.h>
-#include <string.h>
+#include "String.h"
 
 typedef struct PORONG_TYPE_PAIR_PRIVATE PairPrivate;
 

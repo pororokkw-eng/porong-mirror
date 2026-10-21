@@ -2,7 +2,6 @@
 #define PORONG_PAIR_H
 
 #include <stddef.h>
-#include "String.h"
 
 typedef struct PORONG_TYPE_PAIR Pair;
 typedef struct PORONG_TYPE_PAIR_PRIVATE PairPrivate;

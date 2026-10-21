@@ -6,7 +6,23 @@
 
 int main(void){
 	String hello= newString("Hello");
-	printf("%s\n", hello.vtable->get(&hello));
+	String pororo= newString("Pororo");
+	printf("hello = %s\n", hello.vtable->get(&hello));
+	printf("pororo = %s\n", pororo.vtable->get(&pororo));
+	hello.vtable->set(&hello, "Hi");
+	printf("hello (set) = %s\n", hello.vtable->get(&hello));
+	hello.vtable->cat(&hello, " ");
+	hello.vtable->cat(&hello, pororo.vtable->get(&pororo));
+	printf("hello (cat) = %s\n", hello.vtable->get(&hello));
+	hello.vtable->head(&hello, 5);
+	printf("hello (head) = %s\n", hello.vtable->get(&hello));
+	hello.vtable->tail(&hello, 2);
+	printf("hello (tail) = %s\n", hello.vtable->get(&hello));
+	hello.vtable->cp(&hello, &pororo);
+	printf("pororo (cp) = %s\n", pororo.vtable->get(&pororo));
+	hello.vtable->set(&hello, "My name is Pororo! What\'s your name?");
+	printf("\'name\' (grep) = %s\n", hello.vtable->grep(&hello, "name"));
 	hello.destroy(&hello);
+	pororo.destroy(&pororo);
 	return 0;
 }

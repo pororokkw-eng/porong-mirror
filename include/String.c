@@ -89,7 +89,7 @@ static int head(String*this, const size_t count){
 }
 static int tail(String*this, const size_t count){
 	if(!this || !this->private || !this->private->value) return 1;
-	char*start= (this->private->value) +(this->private->length)-1 -count;
+	char*start= (this->private->value) +(this->private->length) -count;
 	memmove(this->private->value, start, count+1);
 	char*tmp= realloc(this->private->value, count+1);
 	if(!tmp) return 11;
@@ -113,7 +113,7 @@ static char*grep(String*this, const char*const str){
 	if(!this || !this->private || !this->private->value) return NULL;
 	if(!str) return NULL;
 	for(size_t i=0; i<(this->private->length)-strlen(str); i++){
-		if(!strcpy(this->private->value +i, str))
+		if(!strncmp(this->private->value +i, str, strlen(str)))
 			return (this->private->value +i);
 	}
 	return NULL;

@@ -1,5 +1,47 @@
 [
   {
+    "file": "include/Dict.c",
+    "arguments": [
+      "gcc",
+      "-o",
+      "out/aarch64/obj/Dict.o",
+      "include/Dict.c",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Imodules",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC"
+    ],
+    "directory": "/data/data/com.termux/files/home/repo/porong",
+    "output": "out/aarch64/obj/Dict.o"
+  },
+  {
+    "file": "include/List.c",
+    "arguments": [
+      "gcc",
+      "-o",
+      "out/aarch64/obj/List.o",
+      "include/List.c",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Imodules",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC"
+    ],
+    "directory": "/data/data/com.termux/files/home/repo/porong",
+    "output": "out/aarch64/obj/List.o"
+  },
+  {
     "file": "include/Pair.c",
     "arguments": [
       "gcc",
@@ -10,6 +52,7 @@
       "-Wextra",
       "-Werror",
       "-Iinclude",
+      "-Imodules",
       "-g3",
       "-O0",
       "-fsanitize=address,undefined",
@@ -18,26 +61,6 @@
     ],
     "directory": "/data/data/com.termux/files/home/repo/porong",
     "output": "out/aarch64/obj/Pair.o"
-  },
-  {
-    "file": "include/State.c",
-    "arguments": [
-      "gcc",
-      "-o",
-      "out/aarch64/obj/State.o",
-      "include/State.c",
-      "-Wall",
-      "-Wextra",
-      "-Werror",
-      "-Iinclude",
-      "-g3",
-      "-O0",
-      "-fsanitize=address,undefined",
-      "-c",
-      "-fPIC"
-    ],
-    "directory": "/data/data/com.termux/files/home/repo/porong",
-    "output": "out/aarch64/obj/State.o"
   },
   {
     "file": "include/String.c",
@@ -50,6 +73,7 @@
       "-Wextra",
       "-Werror",
       "-Iinclude",
+      "-Imodules",
       "-g3",
       "-O0",
       "-fsanitize=address,undefined",
@@ -58,5 +82,47 @@
     ],
     "directory": "/data/data/com.termux/files/home/repo/porong",
     "output": "out/aarch64/obj/String.o"
+  },
+  {
+    "file": "modules/Probability.c",
+    "arguments": [
+      "gcc",
+      "-o",
+      "out/aarch64/obj/Probability.o",
+      "modules/Probability.c",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Imodules",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC"
+    ],
+    "directory": "/data/data/com.termux/files/home/repo/porong",
+    "output": "out/aarch64/obj/Probability.o"
+  },
+  {
+    "file": "modules/Statistics.c",
+    "arguments": [
+      "gcc",
+      "-o",
+      "out/aarch64/obj/Statistics.o",
+      "modules/Statistics.c",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-Imodules",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC"
+    ],
+    "directory": "/data/data/com.termux/files/home/repo/porong",
+    "output": "out/aarch64/obj/Statistics.o"
   }
 ]

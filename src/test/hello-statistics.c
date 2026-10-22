@@ -11,7 +11,7 @@ int main(void){
 	X.vtable->push(&X, 2.0);
 	X.vtable->push(&X, 3.0);
 	X.vtable->push(&X, 4.0);
-	X.vtable->push(&X, 5.0);
+	X.vtable->push(&X, 7.0);
 	printf("mean == %lf \n", stat.mean(&X));
 	printf("median == %lf \n", stat.median(&X));
 	X.destroy(&X);

@@ -3,7 +3,7 @@ CXX = g++
 
 DEBUG = yes
 
-CFLAGS_COMMON = -Wall -Wextra -Werror -Iinclude
+CFLAGS_COMMON = -Wall -Wextra -Werror -Iinclude -Imodules
 CFLAGS_DEBUG = -g3 -O0
 CFLAGS_SANITIZER = -fsanitize=address,undefined
 
@@ -25,8 +25,11 @@ OBJDIR = $(OUTDIR)/$(ARCH)/obj
 LIBDIR = $(OUTDIR)/$(ARCH)/lib
 BINDIR = $(OUTDIR)/$(ARCH)/bin
 
-SRCS = $(wildcard include/*.c)
-OBJS = $(patsubst include/%.c, $(OBJDIR)/%.o, $(SRCS))
+INCSRCS = $(wildcard include/*.c)
+INCOBJS = $(patsubst include/%.c, $(OBJDIR)/%.o, $(INCSRCS))
+
+MODSRCS = $(wildcard modules/*.c)
+MODOBJS = $(patsubst modules/%.c, $(OBJDIR)/%.o, $(MODSRCS))
 
 .PHONY: all clean
 
@@ -38,11 +41,15 @@ tests: libporong.so
 	$(CC) -o $(BINDIR)/hello-list $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-list.c
 	$(CC) -o $(BINDIR)/hello-string $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-string.c
 
-libporong.so: $(OBJS)
+libporong.so: $(INCOBJS) $(MODOBJS)
 	mkdir -p $(LIBDIR)
-	$(CC) -o $(LIBDIR)/$@ $(CFLAGS) -shared $(OBJS) -lm
+	$(CC) -o $(LIBDIR)/$@ $(CFLAGS) -shared $(INCOBJS) -lm
 
 $(OBJDIR)/%.o: include/%.c
+	mkdir -p $(OBJDIR)
+	$(CC) -o $@ $< $(CFLAGS) -c -fPIC
+
+$(OBJDIR)/%.o: modules/%.c
 	mkdir -p $(OBJDIR)
 	$(CC) -o $@ $< $(CFLAGS) -c -fPIC
 

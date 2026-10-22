@@ -2,7 +2,32 @@
 
 #include <math.h>
 
-double Mean(List*data){
+static double Mean(List*data);
+static double Median(List*data);
+static double Variance(List*data);
+static double StandardDeviation(List*data);
+static double Range(List*data);
+static double Percentile(List*data, const double p);
+static double IQR(List*data);
+static double CV(List*data);
+static double CorrelationCoefficient(List*x, List*y);
+
+Statistics initStatistics(void){
+	Statistics statistics= {
+		.mean= Mean,
+		.median= Median,
+		.variance= Variance,
+		.standardDeviation= StandardDeviation,
+		.range= Range,
+		.percentile= Percentile,
+		.iqr= IQR,
+		.cv= CV,
+		.corr= CorrelationCoefficient,
+	};
+	return statistics;
+}
+
+static double Mean(List*data){
 	if(!data) return NAN;
 	size_t n= data->vtable->len(data);
 	double sum= 0.0;
@@ -10,7 +35,7 @@ double Mean(List*data){
 		sum+= data->vtable->get(data, i);
 	return (sum/n);
 }
-double Median(List*data){
+static double Median(List*data){
 	if(!data) return NAN;
 	data->vtable->sort(data);
 	size_t n= data->vtable->len(data);
@@ -23,8 +48,7 @@ double Median(List*data){
 		return mid;
 	}
 }
-
-double Variance(List*data){
+static double Variance(List*data){
 	if(!data) return NAN;
 	size_t n= data->vtable->len(data);
 	double mean= Mean(data);
@@ -35,12 +59,12 @@ double Variance(List*data){
 	}
 	return (sum/(n-1));
 }
-double StandardDeviation(List*data){
+static double StandardDeviation(List*data){
 	if(!data) return NAN;
 	double variance= Variance(data);
 	return sqrt(variance);
 }
-double Range(List*data){
+static double Range(List*data){
 	if(!data) return NAN;
 	data->vtable->sort(data);
 	size_t n= data->vtable->len(data);
@@ -48,7 +72,7 @@ double Range(List*data){
 	double min= data->vtable->get(data, 0);
 	return (max-min);
 }
-double Percentile(List*data, double p){
+static double Percentile(List*data, const double p){
 	if(!data) return NAN;
 	data->vtable->sort(data);
 	size_t n= data->vtable->len(data);
@@ -61,20 +85,19 @@ double Percentile(List*data, double p){
 	}
 	return percentile;
 }
-double IQR(List*data){
+static double IQR(List*data){
 	if(!data) return NAN;
 	double Q3= Percentile(data, 0.75);
 	double Q1= Percentile(data, 0.25);
 	return (Q3-Q1);
 }
-double CV(List*data){
+static double CV(List*data){
 	if(!data) return NAN;
 	double mean= Mean(data);
 	double standard_deviation= StandardDeviation(data);
 	return ((standard_deviation/mean)*100);
 }
-
-double CorrelationCoefficient(List*x, List*y){
+static double CorrelationCoefficient(List*x, List*y){
 	if(!x || !y) return NAN;
 	if(x->vtable->len(x) != y->vtable->len(y)) return NAN;
 	size_t n= x->vtable->len(x);

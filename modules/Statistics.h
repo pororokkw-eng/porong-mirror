@@ -5,16 +5,20 @@
 #include "List.h"
 #endif
 
-double Mean(List*data);
-double Median(List*data);
+typedef struct PORONG_TYPE_STATISTICS Statistics;
 
-double Variance(List*data);
-double StandardDeviation(List*data);
-double Range(List*data);
-double Percentile(List*data, double p);
-double IQR(List*data);
-double CV(List*data);
+struct PORONG_TYPE_STATISTICS{
+	double(*mean)(List*data);
+	double(*median)(List*data);
+	double(*variance)(List*data);
+	double(*standardDeviation)(List*data);
+	double(*range)(List*data);
+	double(*percentile)(List*data, const double p);
+	double(*iqr)(List*data);
+	double(*cv)(List*data);
+	double(*corr)(List*x, List*y);
+};
 
-double CorrelationCoefficient(List*x, List*y);
+Statistics initStatistics(void);
 
 #endif

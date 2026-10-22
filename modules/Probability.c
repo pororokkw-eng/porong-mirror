@@ -28,6 +28,10 @@ double IntersectionProb(double event_A, double event_B, List*space_A, List*space
 	}
 	return (double)count/n;
 }
+double UnionProb(double event_A, double event_B, List*space_A, List*space_B){
+	if(!space_A || !space_B) return NAN;
+	return (Prob(event_A, space_A)+Prob(event_B, space_B)-IntersectionProb(event_A, event_B, space_A, space_B));
+}
 double ConditionalProb(double event, double priorinfo, List*space_A, List*space_B){
 	if(!space_A || !space_B) return NAN;
 	double P_B= Prob(priorinfo, space_B);

@@ -16,4 +16,6 @@ double Percentile(List*data, double p);
 double IQR(List*data);
 double CV(List*data);
 
+double CorrelationCoefficient(List*x, List*y);
+
 #endif

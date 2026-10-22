@@ -12,10 +12,20 @@ double Mean(List*data){
 }
 double Median(List*data){
 	if(!data) return NAN;
-	return 0.0;
+	data->vtable->sort(data);
+	size_t n= data->vtable->len(data);
+	if(n%2){
+		double left= data->vtable->get(data, n/2-1);
+		double right= data->vtable->get(data, n/2);
+		return ((left+right)/2);
+	}else{
+		double mid= data->vtable->get(data, n/2);
+		return mid;
+	}
 }
 double FreqMode(List*data){
 	if(!data) return NAN;
+	data->vtable->sort(data);
 	return 0.0;
 }
 
@@ -67,4 +77,22 @@ double CV(List*data){
 	double mean= Mean(data);
 	double standard_deviation= StandardDeviation(data);
 	return ((standard_deviation/mean)*100);
+}
+
+double CorrelationCoefficient(List*x, List*y){
+	if(!x || !y) return NAN;
+	if(x->vtable->len(x) != y->vtable->len(y)) return NAN;
+	size_t n= x->vtable->len(x);
+	double x_mean= Mean(x);
+	double y_mean= Mean(y);
+	double S_xx= Variance(x)*(n-1);
+	double S_yy= Variance(y)*(n-1);
+	double S_xy= 0.0;
+	for(size_t i=0; i<n; i++){
+		double x_i= x->vtable->get(x, i);
+		double y_i= y->vtable->get(y, i);
+		S_xy+= (x_i - x_mean)*(y_i - y_mean);
+	}
+	double r= (S_xy / (sqrt(S_xx) * sqrt(S_yy)));
+	return r;
 }

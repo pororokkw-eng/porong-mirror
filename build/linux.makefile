@@ -32,7 +32,7 @@ OBJS = $(patsubst include/%.c, $(OBJDIR)/%.o, $(SRCS))
 
 all: libporong.so
 
-tests: libpotypes.so
+tests: libporong.so
 	mkdir -p $(BINDIR)
 	$(CC) -o $(BINDIR)/hello-dict $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-dict.c
 	$(CC) -o $(BINDIR)/hello-list $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-list.c

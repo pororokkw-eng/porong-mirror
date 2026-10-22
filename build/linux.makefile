@@ -40,10 +40,11 @@ tests: libporong.so
 	$(CC) -o $(BINDIR)/hello-dict $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-dict.c
 	$(CC) -o $(BINDIR)/hello-list $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-list.c
 	$(CC) -o $(BINDIR)/hello-string $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-string.c
+	$(CC) -o $(BINDIR)/hello-statistics $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-statistics.c
 
 libporong.so: $(INCOBJS) $(MODOBJS)
 	mkdir -p $(LIBDIR)
-	$(CC) -o $(LIBDIR)/$@ $(CFLAGS) -shared $(INCOBJS) -lm
+	$(CC) -o $(LIBDIR)/$@ $(CFLAGS) -shared $(INCOBJS) $(MODOBJS) -lm
 
 $(OBJDIR)/%.o: include/%.c
 	mkdir -p $(OBJDIR)

@@ -22,6 +22,8 @@ static int cp(List*this, List*dst);
 static int ls(List*this);
 static int sort(List*this);
 
+static void swap(double*a, double*b);
+
 static void destroy(List*this);
 
 static ListVtable vtable= {
@@ -110,7 +112,22 @@ static int ls(List*this){
 }
 static int sort(List*this){
 	if(!this || !this->private || !this->private->items) return 1;
+	size_t n= this->private->length;
+	for(size_t i=0; i<n; i++){
+		for(size_t j=i; j<n; j++){
+			double pivot0= this->private->items[i];
+			double pivot1= this->private->items[j];
+			if(pivot0<pivot1) swap(&pivot0, &pivot1);
+		}
+	}
 	return 0;
+}
+
+static void swap(double*a, double*b){
+	if(!a || !b) return;
+	double tmp= *a;
+	*a= *b;
+	*b= tmp;
 }
 
 static void destroy(List*this){

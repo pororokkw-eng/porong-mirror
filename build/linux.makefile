@@ -3,7 +3,7 @@ CXX = g++
 
 DEBUG = yes
 
-CFLAGS_COMMON = -Wall -Wextra -Werror -Iinclude -Imodules
+CFLAGS_COMMON = -Wall -Wextra -Werror -Iinclude
 CFLAGS_DEBUG = -g3 -O0
 CFLAGS_SANITIZER = -fsanitize=address,undefined
 

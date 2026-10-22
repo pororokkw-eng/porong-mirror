@@ -23,11 +23,6 @@ double Median(List*data){
 		return mid;
 	}
 }
-double FreqMode(List*data){
-	if(!data) return NAN;
-	data->vtable->sort(data);
-	return 0.0;
-}
 
 double Variance(List*data){
 	if(!data) return NAN;

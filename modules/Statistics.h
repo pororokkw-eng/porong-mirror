@@ -7,7 +7,6 @@
 
 double Mean(List*data);
 double Median(List*data);
-double FreqMode(List*data);
 
 double Variance(List*data);
 double StandardDeviation(List*data);

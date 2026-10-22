@@ -39,7 +39,7 @@ static double Median(List*data){
 	if(!data) return NAN;
 	data->vtable->sort(data);
 	size_t n= data->vtable->len(data);
-	if(n%2){
+	if(!(n%2)){
 		double left= data->vtable->get(data, n/2-1);
 		double right= data->vtable->get(data, n/2);
 		return ((left+right)/2);

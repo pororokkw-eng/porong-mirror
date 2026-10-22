@@ -30,7 +30,7 @@ OBJS = $(patsubst include/%.c, $(OBJDIR)/%.o, $(SRCS))
 
 .PHONY: all clean
 
-all: libpotypes.so
+all: libporong.so
 
 tests: libpotypes.so
 	mkdir -p $(BINDIR)

@@ -1,5 +1,19 @@
 #!/bin/sh
 
+alias m='make'
+
+alias gitstat='git status'
+alias gitadd='git add .'
+alias gitcom='git commit'
+
+alias tree='tree -F'
+alias dirtree='tree -d'
+alias dir='ls -l'
+
+alias cl='clear'
+
+alias cchk='gcc -fsyntax-only -Wall -Wextra -Iinclude -Imodules'
+
 arch=$(uname -m)
 libdir=out/$arch/lib
 bindir=out/$arch/bin

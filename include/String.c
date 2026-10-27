@@ -18,6 +18,7 @@ static int head(String*this, const size_t count);
 static int tail(String*this, const size_t count);
 static int cp(String*this, String*dst);
 static char*grep(String*this, const char*const str);
+static char*tok(String*this, const char*const delim);
 
 static void destroy(String*this);
 
@@ -29,7 +30,8 @@ static StringVtable vtable= {
 	.head= head,
 	.tail= tail,
 	.cp= cp,
-	.grep= grep
+	.grep= grep,
+	.tok= tok,
 };
 
 String newString(const char*const value){
@@ -119,6 +121,26 @@ static char*grep(String*this, const char*const str){
 		cursor++;
 	}
 	return NULL;
+}
+static char*__grep(char*haystack, const char*const needle){
+	static char*cursor= NULL;
+	if(haystack) cursor= haystack;
+	if(!needle) return NULL;
+	while(*cursor){
+		if(!strncmp(cursor, needle, strlen(needle))) return (cursor++);
+		cursor++;}
+	return NULL;
+}
+static char*tok(String*this, const char*const delim){
+	static char*cursor= NULL;
+	if(this && this->private && this->private->value) cursor= (this->private->value);
+	if(!delim) return NULL;
+	char*ptr= __grep(cursor, delim);
+	if(!ptr) return cursor;
+	memset(ptr, 0, strlen(delim));
+	char*tmpcursor= cursor;
+	cursor= ptr+strlen(delim);
+	return tmpcursor;
 }
 
 static void destroy(String*this){

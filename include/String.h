@@ -21,6 +21,7 @@ struct PORONG_TYPE_STRING_VTABLE{
 	int(*tail)(String*this, const size_t count);
 	int(*cp)(String*this, String*dst);
 	char*(*grep)(String*this, const char*const str);
+	char*(*tok)(String*this, const char*const delim);
 };
 
 String newString(const char*const value);

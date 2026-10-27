@@ -23,6 +23,11 @@ int main(void){
 	hello.vtable->set(&hello, "My name is Pororo! What\'s your name?");
 	printf("\'name\' (grep) = %s\n", hello.vtable->grep(&hello, "name"));
 	printf("\'name\' (grep) = %s\n", hello.vtable->grep(NULL, "name"));
+	hello.vtable->set(&hello, "PorongPorong Pororo LinuxMan");
+	printf("hello (tok) = %s\n", hello.vtable->tok(&hello, " "));
+	printf("hello (tok) = %s\n", hello.vtable->tok(NULL, " "));
+	printf("hello (tok) = %s\n", hello.vtable->tok(NULL, " "));
+	printf("hello (tok) = %s\n", hello.vtable->tok(NULL, " "));
 	hello.destroy(&hello);
 	pororo.destroy(&pororo);
 	return 0;

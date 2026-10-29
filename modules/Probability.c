@@ -2,7 +2,42 @@
 
 #include <math.h>
 
-double Prob(double event, List*space){
+static int Facto(int n);
+static double Permu(int n, int r);
+static double Combi(int n, int r);
+static double Prob(double event, List*space);
+static double IntersectionProb(double event_A, double event_B, List*space_A, List*space_B);
+static double UnionProb(double event_A, double event_B, List*space_A, List*space_B);
+static double ConditionalProb(double event, double priorinfo, List*space_A, List*space_B);
+
+Probability initProbability(void){
+	Probability probability= {
+		.facto= Facto,
+		.permu= Permu,
+		.combi= Combi,
+		.prob= Prob,
+		.intersectionProb= IntersectionProb,
+		.unionProb= UnionProb,
+		.conditionalProb= ConditionalProb,
+	};
+	return probability;
+}
+
+static int Facto(int n){
+	if(n<=0) return 1;
+	int result= 1.0;
+	for(int i=2; i<n; i++) result*= i;
+	return result;
+}
+static double Permu(int n, int r){
+	if(n<r) return NAN;
+	return (double)Facto(n)/Facto(n-r);
+}
+static double Combi(int n, int r){
+	if(n<r) return NAN;
+	return (double)Facto(n)/(Facto(n-r)*Facto(r));
+}
+static double Prob(double event, List*space){
 	if(!space) return NAN;
 	size_t n= space->vtable->len(space);
 	size_t count= 0;
@@ -12,11 +47,7 @@ double Prob(double event, List*space){
 	}
 	return (double)count/n;
 }
-double ComplementProb(double event, List*space){
-	if(!space) return NAN;
-	return (1.0-Prob(event, space));
-}
-double IntersectionProb(double event_A, double event_B, List*space_A, List*space_B){
+static double IntersectionProb(double event_A, double event_B, List*space_A, List*space_B){
 	if(!space_A || !space_B) return NAN;
 	if(space_A->vtable->len(space_A) != space_B->vtable->len(space_B)) return NAN;
 	size_t n= space_A->vtable->len(space_A);
@@ -28,11 +59,11 @@ double IntersectionProb(double event_A, double event_B, List*space_A, List*space
 	}
 	return (double)count/n;
 }
-double UnionProb(double event_A, double event_B, List*space_A, List*space_B){
+static double UnionProb(double event_A, double event_B, List*space_A, List*space_B){
 	if(!space_A || !space_B) return NAN;
 	return (Prob(event_A, space_A)+Prob(event_B, space_B)-IntersectionProb(event_A, event_B, space_A, space_B));
 }
-double ConditionalProb(double event, double priorinfo, List*space_A, List*space_B){
+static double ConditionalProb(double event, double priorinfo, List*space_A, List*space_B){
 	if(!space_A || !space_B) return NAN;
 	double P_B= Prob(priorinfo, space_B);
 	double P_AB= IntersectionProb(event, priorinfo, space_A, space_B);

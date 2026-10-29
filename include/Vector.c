@@ -39,6 +39,9 @@ Vector newVector(const size_t dimen){
 		.private= malloc(sizeof(VectorPrivate)),
 		.vtable= &vtable,
 		.destroy= destroy};
+	if(v.private){
+		v.private->dimen= dimen;
+		v.private->elements= malloc(sizeof(double)*dimen);}
 	return v;
 }
 
@@ -65,8 +68,56 @@ static int resize(Vector*this, const size_t dimen){
 	(this->private->dimen)= dimen;
 	return 0;
 }
-static int add(Vector*this, Vector*other, Vector*result);
-static int sub(Vector*this, Vector*other, Vector*result);
-static int scale(Vector*this, const double s, Vector*result);
-static double dot(Vector*this, Vector*other);
-static int cross(Vector*this, Vector*other, Vector*result);
+static int add(Vector*this, Vector*other, Vector*result){
+	if(!this || !this->private || !this->private->elements) return 1;
+	if(!other || !other->private || !other->private->elements) return 2;
+	if(!result || !result->private || !result->private->elements) return 3;
+	if(this->private->dimen != other->private->dimen) return 5;
+	if(resize(result, this->private->dimen)) return 11;
+	for(size_t i=0; i<(result->private->dimen); i++)
+		assign(result, i, (get(this, i) + get(other, i)));
+	return 0;
+}
+static int sub(Vector*this, Vector*other, Vector*result){
+	if(!this || !this->private || !this->private->elements) return 1;
+	if(!other || !other->private || !other->private->elements) return 2;
+	if(!result || !result->private || !result->private->elements) return 3;
+	if(this->private->dimen != other->private->dimen) return 5;
+	if(resize(result, this->private->dimen)) return 11;
+	for(size_t i=0; i<(result->private->dimen); i++)
+		assign(result, i, (get(this, i) - get(other, i)));
+	return 0;
+}
+static int scale(Vector*this, const double s, Vector*result){
+	if(!this || !this->private || !this->private->elements) return 1;
+	if(!result || !result->private || !result->private->elements) return 3;
+	if(resize(result, this->private->dimen)) return 11;
+	for(size_t i=0; i<(result->private->dimen); i++)
+		assign(result, i, s*(get(this, i)));
+	return 0;
+}
+static double dot(Vector*this, Vector*other){
+	if(!this || !this->private || !this->private->elements) return NAN;
+	if(!other || !other->private || !other->private->elements) return NAN;
+	double result= 0.0;
+	for(size_t i=0; i<(this->private->dimen); i++)
+		result+= (get(this, i) * get(other, i));
+	return NAN;
+}
+static int cross(Vector*this, Vector*other, Vector*result){
+	if(!this || !this->private || !this->private->elements) return 1;
+	if(!other || !other->private || !other->private->elements) return 2;
+	if(!result || !result->private || !result->private->elements) return 3;
+	return 0;
+}
+
+static void destroy(Vector*this){
+	if(!this) return;
+	if(this->private){
+		if(this->private->elements){
+			free(this->private->elements);
+			(this->private->elements)= NULL;}
+		free(this->private);
+		(this->private)= NULL;}
+	return;
+}

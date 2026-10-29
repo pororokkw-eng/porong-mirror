@@ -5,10 +5,18 @@
 #include "List.h"
 #endif
 
-double Prob(double event, List*space);
-double ComplementProb(double event, List*space);
-double IntersectionProb(double event_A, double event_B, List*space_A, List*space_B);
-double UnionProb(double event_A, double event_B, List*space_A, List*space_B);
-double ConditionalProb(double event, double priorinfo, List*space_A, List*space_B);
+typedef struct PORONG_TYPE_PROBABILITY Probability;
+
+struct PORONG_TYPE_PROBABILITY{
+	int(*facto)(int n);
+	double(*permu)(int n, int r);
+	double(*combi)(int n, int r);
+	double(*prob)(double event, List*space);
+	double(*intersectionProb)(double event_A, double event_B, List*space_A, List*space_B);
+	double(*unionProb)(double event_A, double event_B, List*space_A, List*space_B);
+	double(*conditionalProb)(double event, double priorinfo, List*space_A, List*space_B);
+};
+
+Probability initProbability(void);
 
 #endif

@@ -5,6 +5,7 @@ alias m='make'
 alias gitstat='git status'
 alias gitadd='git add .'
 alias gitcom='git commit'
+alias git2main='git switch main'
 
 alias tree='tree -F'
 alias dirtree='tree -d'

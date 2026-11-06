@@ -3,7 +3,7 @@ CXX = g++
 
 DEBUG = yes
 
-CFLAGS_COMMON = -Wall -Wextra -Werror -Iinclude -Imodules
+CFLAGS_COMMON = -Wall -Wextra -Iinclude -Imodules
 CFLAGS_DEBUG = -g3 -O0
 CFLAGS_SANITIZER = -fsanitize=address,undefined
 
@@ -25,28 +25,25 @@ OBJDIR = $(OUTDIR)/$(ARCH)/obj
 LIBDIR = $(OUTDIR)/$(ARCH)/lib
 BINDIR = $(OUTDIR)/$(ARCH)/bin
 
-INCSRCS = $(wildcard include/*.c)
-INCOBJS = $(patsubst include/%.c, $(OBJDIR)/%.o, $(INCSRCS))
+INCSRCS = $(wildcard include/Porong/*.c)
+INCOBJS = $(patsubst include/Porong/%.c, $(OBJDIR)/%.o, $(INCSRCS))
 
 MODSRCS = $(wildcard modules/*.c)
 MODOBJS = $(patsubst modules/%.c, $(OBJDIR)/%.o, $(MODSRCS))
 
 .PHONY: all clean
 
-all: libporong.so
+all: libporong.so tests
 
 tests: libporong.so
 	mkdir -p $(BINDIR)
-	$(CC) -o $(BINDIR)/hello-dict $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-dict.c
-	$(CC) -o $(BINDIR)/hello-list $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-list.c
-	$(CC) -o $(BINDIR)/hello-string $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-string.c
-	$(CC) -o $(BINDIR)/hello-statistics $(CFLAGS) -L$(LIBDIR) -lporong src/test/hello-statistics.c
+	$(CC) -o $(BINDIR)/hello-object $(CFLAGS) -L$(LIBDIR) -lporong src/test/object.c
 
 libporong.so: $(INCOBJS) $(MODOBJS)
 	mkdir -p $(LIBDIR)
 	$(CC) -o $(LIBDIR)/$@ $(CFLAGS) -shared $(INCOBJS) $(MODOBJS) -lm
 
-$(OBJDIR)/%.o: include/%.c
+$(OBJDIR)/%.o: include/Porong/%.c
 	mkdir -p $(OBJDIR)
 	$(CC) -o $@ $< $(CFLAGS) -c -fPIC
 

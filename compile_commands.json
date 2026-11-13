@@ -1,0 +1,52 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-g3",
+      "-O0",
+      "-c",
+      "-fPIC",
+      "-o",
+      "out/x86_64/obj/matrix.o",
+      "include/Porong/matrix.c"
+    ],
+    "directory": "/home/pororo/repo/porong",
+    "file": "/home/pororo/repo/porong/include/Porong/matrix.c",
+    "output": "/home/pororo/repo/porong/out/x86_64/obj/matrix.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/nvcc",
+      "-c",
+      "-Xcompiler",
+      "-fPIC",
+      "-Iinclude",
+      "-o",
+      "out/x86_64/obj/cuda_matrix.o",
+      "include/Porong/matrix.cu"
+    ],
+    "directory": "/home/pororo/repo/porong",
+    "file": "/home/pororo/repo/porong/include/Porong/matrix.cu",
+    "output": "/home/pororo/repo/porong/out/x86_64/obj/cuda_matrix.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-g3",
+      "-O0",
+      "-o",
+      "out/x86_64/bin/hello-matrix",
+      "src/test/hello-matrix.c"
+    ],
+    "directory": "/home/pororo/repo/porong",
+    "file": "/home/pororo/repo/porong/src/test/hello-matrix.c",
+    "output": "/home/pororo/repo/porong/out/x86_64/bin/hello-matrix"
+  }
+]

@@ -23,8 +23,6 @@ int scalemat(mat_t*A, const float c, mat_t*C);
 int mulmat_cpu(mat_t*A, mat_t*B, mat_t*C);
 int mulmat(mat_t*A, bool tA, mat_t*B, bool tB, mat_t*C);
 
-int geluforward(mat_t*A);
-
 mat_t randmat(const size_t rows, const size_t cols);
 
 int printmat(mat_t*A);

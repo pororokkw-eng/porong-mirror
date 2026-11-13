@@ -42,6 +42,7 @@ all: libporong.so tests
 tests: libporong.so
 	mkdir -p $(BINDIR)
 	$(CC) -o $(BINDIR)/hello-matrix $(CFLAGS) -L$(LIBDIR) src/test/hello-matrix.c -lporong -lcudart
+	$(CC) -o $(BINDIR)/hello-image $(CFLAGS) -L$(LIBDIR) src/test/hello-image.c -lporong -lcudart
 
 libporong.so: $(INCOBJS) $(MODOBJS) $(NVCOBJS)
 	mkdir -p $(LIBDIR)

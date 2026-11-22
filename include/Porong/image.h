@@ -21,6 +21,7 @@ img_t ldimg(const char*const fpath);
 int chimg(img_t*img, const size_t y, const size_t x, uint32_t color);
 int reszimg(img_t*img, const size_t width, const size_t height);
 int img2mat(img_t*img, mat_t*mat);
+int mat2img(img_t*img, mat_t*mat);
 
 int exportimg(const char*const fpath, img_t*img);
 void rmimg(img_t*img);

@@ -6,9 +6,12 @@ commit() {
 	git push
 }
 
-alias m='make'
+gitstat() {
+	git fetch
+	git status
+}
 
-alias gitstat='git status'
+alias m='make'
 
 alias tree='tree -F'
 alias dirtree='tree -d'

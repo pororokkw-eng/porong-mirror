@@ -7,6 +7,7 @@ DEBUG = yes
 CFLAGS_COMMON = -Wall -Wextra -Iinclude
 CFLAGS_DEBUG = -g3 -O0
 CFLAGS_SANITIZER = -fsanitize=address,undefined
+CFLAGS_DEP = -MMD -MP
 
 ifneq ($(CC), gcc)
 	CFLAGS_SANITIZER =
@@ -17,7 +18,7 @@ ifneq ($(DEBUG), yes)
 	CFLAGS_SANITIZER =
 endif
 
-CFLAGS = $(CFLAGS_COMMON) $(CFLAGS_DEBUG)
+CFLAGS = $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZER)
 
 OUTDIR = out
 ARCH = $(shell uname -m)
@@ -43,11 +44,6 @@ prepare:
 	mkdir -p $(OBJDIR)
 	mkdir -p $(LIBDIR)
 	mkdir -p $(BINDIR)
-
-tests: libporong.so
-	$(CC) -o $(BINDIR)/hello-matrix $(CFLAGS) -L$(LIBDIR) src/test/hello-matrix.c -lporong -lcudart
-	$(CC) -o $(BINDIR)/hello-image $(CFLAGS) -L$(LIBDIR) src/test/hello-image.c -lporong -lcudart
-	$(CC) -o $(BINDIR)/hello-neuron $(CFLAGS) -L$(LIBDIR) src/test/hello-neuron.c -lporong -lcudart
 
 libporong.so: $(INCOBJS) $(MODOBJS) $(NVCOBJS)
 	$(CC) -o $(LIBDIR)/$@ -Iinclude -shared $(INCOBJS) $(MODOBJS) $(NVCOBJS) -lm

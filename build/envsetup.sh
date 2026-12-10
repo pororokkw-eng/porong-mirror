@@ -6,6 +6,11 @@ commit() {
 	git push
 }
 
+gitstat() {
+	git fetch
+	git status
+}
+
 alias m='make'
 
 alias gitstat='git status'

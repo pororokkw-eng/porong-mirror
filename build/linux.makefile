@@ -37,29 +37,29 @@ MODOBJS = $(patsubst modules/%.c, $(OBJDIR)/%.o, $(MODSRCS))
 
 .PHONY: all clean
 
-all: prepare libporong.so tests
+all: prepare libporong.so
 
 prepare:
-	@mkdir -p $(OBJDIR)
-	@mkdir -p $(LIBDIR)
-	@mkdir -p $(BINDIR)
+	mkdir -p $(OBJDIR)
+	mkdir -p $(LIBDIR)
+	mkdir -p $(BINDIR)
 
 tests: libporong.so
-	@$(CC) -o $(BINDIR)/hello-matrix $(CFLAGS) -L$(LIBDIR) src/test/hello-matrix.c -lporong -lcudart
-	@$(CC) -o $(BINDIR)/hello-image $(CFLAGS) -L$(LIBDIR) src/test/hello-image.c -lporong -lcudart
-	@$(CC) -o $(BINDIR)/hello-neuron $(CFLAGS) -L$(LIBDIR) src/test/hello-neuron.c -lporong -lcudart
+	$(CC) -o $(BINDIR)/hello-matrix $(CFLAGS) -L$(LIBDIR) src/test/hello-matrix.c -lporong -lcudart
+	$(CC) -o $(BINDIR)/hello-image $(CFLAGS) -L$(LIBDIR) src/test/hello-image.c -lporong -lcudart
+	$(CC) -o $(BINDIR)/hello-neuron $(CFLAGS) -L$(LIBDIR) src/test/hello-neuron.c -lporong -lcudart
 
 libporong.so: $(INCOBJS) $(MODOBJS) $(NVCOBJS)
-	@$(CC) -o $(LIBDIR)/$@ -Iinclude -shared $(INCOBJS) $(MODOBJS) $(NVCOBJS) -lm
+	$(CC) -o $(LIBDIR)/$@ -Iinclude -shared $(INCOBJS) $(MODOBJS) $(NVCOBJS) -lm
 
 $(OBJDIR)/%.o: include/Porong/%.c
-	@$(CC) -o $@ $< $(CFLAGS) -c -fPIC
+	$(CC) -o $@ $< $(CFLAGS) -c -fPIC
 
 $(OBJDIR)/cuda_%.o: include/Porong/%.cu
-	@$(NVCC) -o $@ $< -c -Xcompiler -fPIC -Iinclude
+	$(NVCC) -o $@ $< -c -Xcompiler -fPIC -Iinclude
 
 $(OBJDIR)/%.o: modules/%.c
-	@$(CC) -o $@ $< $(CFLAGS) -c -fPIC
+	$(CC) -o $@ $< $(CFLAGS) -c -fPIC
 
 clean:
-	@rm -rf $(OUTDIR)
+	rm -rf $(OUTDIR)

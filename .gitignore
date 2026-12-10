@@ -3,3 +3,5 @@ out/
 **/*.swp
 
 .cache
+
+md2man.sh

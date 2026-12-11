@@ -1,0 +1,29 @@
+#ifndef PORONG_NODE_H
+#define PORONG_NODE_H
+
+#include <stdint.h>
+#include <stdarg.h>
+#include <stddef.h>
+
+#ifndef PORONG_HASHTABLE_H
+#include "Porong/hashtable.h"
+#endif
+
+typedef struct PORONG_TYPE_NODE Node;
+
+struct PORONG_TYPE_NODE{
+	int32_t data_id;
+	size_t n_relateds;
+	Node**relateds;
+};
+
+/* Constructor */
+Node*mknode(int32_t data_id, size_t n_relateds, ...);
+
+/* Print info of a node. */
+int printnode(Node*node);
+
+/* Destroyer */
+void rmnode(Node*node);
+
+#endif

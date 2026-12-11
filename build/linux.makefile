@@ -38,12 +38,15 @@ MODOBJS = $(patsubst modules/%.c, $(OBJDIR)/%.o, $(MODSRCS))
 
 .PHONY: all clean
 
-all: prepare libporong.so
+all: prepare libporong.so tests
 
 prepare:
 	mkdir -p $(OBJDIR)
 	mkdir -p $(LIBDIR)
 	mkdir -p $(BINDIR)
+
+tests: libporong.so
+	$(CC) -o $(BINDIR)/hello-node -Iinclude $(CFLAGS) -L$(LIBDIR) -lporong src/tests/hello-node.c
 
 libporong.so: $(INCOBJS) $(MODOBJS) $(NVCOBJS)
 	$(CC) -o $(LIBDIR)/$@ -Iinclude -shared $(INCOBJS) $(MODOBJS) $(NVCOBJS) -lm

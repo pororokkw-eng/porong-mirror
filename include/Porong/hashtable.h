@@ -1,0 +1,48 @@
+#ifndef PORONG_HASHTABLE_H
+#define PORONG_HASHTABLE_H
+
+#include <stdint.h>
+#include <stddef.h>
+
+typedef struct PORONG_TYPE_HASH Hash;
+typedef struct PORONG_TYPE_HASHTABLE HashTable;
+
+typedef enum{
+	NONE,
+	INTEGER,
+	REAL,
+	STRING,
+} Type;
+
+struct PORONG_TYPE_HASH{
+	int32_t key;
+	Type type;
+	void*data;
+};
+struct PORONG_TYPE_HASHTABLE{
+	size_t size, capacity;
+	Hash**hashes;
+};
+
+/* Constructors */
+Hash*mkhash(void*data, Type type);
+HashTable*mkhashtbl(void);
+
+/* Add a hash to hashtable. */
+HashTable*add2hashtbl(HashTable*hashtbl, Hash*hash);
+
+/* Find hash from hashtable. */
+Hash*search_hashtbl_by_key(HashTable*hashtbl, int32_t key);
+
+/* Get the type and data from a key. */
+Type get_type_from_hash(Hash*hash);
+void*get_data_from_hash(Hash*hash);
+
+/* Print hashtable. */
+int printhashtbl(HashTable*hashtbl);
+
+/* Destroyers */
+void rmhash(Hash*hash);
+void rmhashtbl(HashTable*hashtbl);
+
+#endif

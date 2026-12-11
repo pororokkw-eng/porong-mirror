@@ -12,13 +12,16 @@
 typedef struct PORONG_TYPE_NODE Node;
 
 struct PORONG_TYPE_NODE{
-	uint64_t data_id;
+	uint64_t data_key;
 	size_t n_relateds;
 	Node**relateds;
 };
 
 /* Constructor */
-Node*mknode(uint64_t data_id, size_t n_relateds, ...);
+Node*mknode(uint64_t data_key, size_t n_relateds, ...);
+
+/* Connect node to node. */
+Node*connode(Node*A, Node*B);
 
 /* Print info of a node. */
 int printnode(Node*node);

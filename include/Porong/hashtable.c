@@ -9,20 +9,12 @@ static uint64_t genid(void);
 static uint64_t genhash(const void*data, size_t len);
 
 /* Constructors */
-Hash*mkhash(void*data, Type type){
+Hash*mkhash(const char*data){
 	if(!data) return NULL;
 	Hash*hash= malloc(sizeof(Hash));
 	if(!hash) return NULL;
-	(hash->type)= type;
-	if(type == NONE)
-		(hash->key)= 0;
-	else if(type == INTEGER)
-		(hash->key)= genhash(data, sizeof(int));
-	else if(type == REAL)
-		(hash->key)= genhash(data, sizeof(double));
-	else if(type == STRING)
-		(hash->key)= genhash(data, strlen((const char*)data));
-	(hash->data)= data;
+	(hash->key)= genhash(data, strlen((const char*)data));
+	(hash->data)= strdup(data);
 	return hash;
 }
 HashTable*mkhashtbl(void){
@@ -58,11 +50,11 @@ HashTable*add_hash_to_hashtbl(HashTable*hashtbl, Hash*hash){
 	(hashtbl->size)++;
 	return hashtbl;
 }
-HashTable*add_data_to_hashtbl(HashTable*hashtbl, void*data, Type type){
+HashTable*add_data_to_hashtbl(HashTable*hashtbl, const char*data){
 	if(!hashtbl) return NULL;
 	if(!data) return hashtbl;
 
-	Hash*hash= mkhash(data, type);
+	Hash*hash= mkhash(data);
 	if(!hash) return hashtbl;
 
 	if(!add_hash_to_hashtbl(hashtbl, hash)){
@@ -72,7 +64,7 @@ HashTable*add_data_to_hashtbl(HashTable*hashtbl, void*data, Type type){
 }
 
 /* Find hash from hashtable. */
-Hash*search_hashtbl_by_key(HashTable*hashtbl, uint64_t key){
+Hash*search_hashtbl_by_key(HashTable*hashtbl, const uint64_t key){
 	if(!hashtbl) return NULL;
 
 	size_t left= 0, right= (hashtbl->size)-1;
@@ -86,11 +78,11 @@ Hash*search_hashtbl_by_key(HashTable*hashtbl, uint64_t key){
 
 	return NULL;
 }
-uint64_t search_hashtbl_by_data(HashTable*hashtbl, void*data, Type type){
+uint64_t get_hashkey(HashTable*hashtbl, const char*data){
 	if(!hashtbl) return 0;
 	if(!data) return 0;
 
-	Hash*hash2search= mkhash(data, type);
+	Hash*hash2search= mkhash(data);
 	if(!hash2search) return 0;
 
 	Hash*hash2cmp= search_hashtbl_by_key(hashtbl, hash2search->key);
@@ -101,12 +93,8 @@ uint64_t search_hashtbl_by_data(HashTable*hashtbl, void*data, Type type){
 	return (hash2cmp->key);
 }
 
-/* Get the type and data from a key. */
-Type get_type_from_hash(Hash*hash){
-	if(!hash) return NONE;
-	return (hash->type);
-}
-void*get_data_from_hash(Hash*hash){
+/* Get the data from a key. */
+char*get_data_from_hash(Hash*hash){
 	if(!hash) return NULL;
 	return (hash->data);
 }
@@ -118,19 +106,8 @@ int printhashtbl(HashTable*hashtbl){
 	printf("  Size : %zu\n", (hashtbl->size));
 	printf("  Capacity : %zu\n", (hashtbl->capacity));
 	printf("  Hashes\n");
-	for(size_t i=0; i<(hashtbl->size); i++){
-		if(hashtbl->hashes[i]){
-			if(hashtbl->hashes[i]->type == INTEGER){
-				int*data= (hashtbl->hashes[i]->data);
-				printf("    %3zu : 0x%016lx : %d\n", (i+1), (hashtbl->hashes[i]->key), *data);}
-			else if(hashtbl->hashes[i]->type == REAL){
-				double*data= (hashtbl->hashes[i]->data);
-				printf("    %3zu : 0x%016lx : %lf\n", (i+1), (hashtbl->hashes[i]->key), *data);}
-			else if(hashtbl->hashes[i]->type == STRING){
-				char*data= (hashtbl->hashes[i]->data);
-				printf("    %3zu : 0x%016lx : \"%s\"\n", (i+1), (hashtbl->hashes[i]->key), data);}
-		}
-	}
+	for(size_t i=0; i<(hashtbl->size); i++)
+		printf("    %3zu : 0x%016lx : \"%s\"\n", (i+1), (hashtbl->hashes[i]->key), (hashtbl->hashes[i]->data));
 	printf("\n");
 	return 0;
 }
@@ -138,16 +115,7 @@ int printhash(Hash*hash){
 	if(!hash) return 1;
 	printf("INFO OF HASH %p\n", hash);
 	printf("  Key : 0x%016lx\n", (hash->key));
-	printf("  Type : 0x%02x\n", (hash->type));
-	if((hash->type) == INTEGER){
-		int*data= (hash->data);
-		printf("  Data : %d\n", *data);}
-	else if((hash->type) == REAL){
-		double*data= (hash->data);
-		printf("  Data : %lf\n", *data);}
-	else if((hash->type) == STRING){
-		char*data= (hash->data);
-		printf("  Data : \"%s\"\n", data);}
+	printf("  Data : \"%s\"\n", (hash->data));
 	printf("\n");
 	return 0;
 }
@@ -155,6 +123,9 @@ int printhash(Hash*hash){
 /* Destroyers */
 void rmhash(Hash*hash){
 	if(!hash) return;
+	if(hash->data){
+		free(hash->data);
+		(hash->data)= NULL;}
 	free(hash); hash= NULL;
 	return;
 }

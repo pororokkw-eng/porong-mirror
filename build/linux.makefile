@@ -47,6 +47,7 @@ prepare:
 
 tests: libporong.so
 	$(CC) -o $(BINDIR)/hello-node -Iinclude $(CFLAGS) -L$(LIBDIR) -lporong src/tests/hello-node.c
+	$(CC) -o $(BINDIR)/hello-graph -Iinclude $(CFLAGS) -L$(LIBDIR) -lporong src/tests/hello-graph.c
 
 libporong.so: $(INCOBJS) $(MODOBJS) $(NVCOBJS)
 	$(CC) -o $(LIBDIR)/$@ -Iinclude -shared $(INCOBJS) $(MODOBJS) $(NVCOBJS) -lm

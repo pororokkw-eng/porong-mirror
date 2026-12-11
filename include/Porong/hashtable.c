@@ -38,7 +38,7 @@ HashTable*mkhashtbl(void){
 }
 
 /* Add a hash to hashtable. */
-HashTable*add2hashtbl(HashTable*hashtbl, Hash*hash){
+HashTable*add_hash_to_hashtbl(HashTable*hashtbl, Hash*hash){
 	if(!hashtbl) return NULL;
 	if(!hash) return hashtbl;
 
@@ -49,16 +49,56 @@ HashTable*add2hashtbl(HashTable*hashtbl, Hash*hash){
 		(hashtbl->hashes)= tmp;
 		(hashtbl->capacity)*= 2;}
 
-	(hashtbl->hashes[(hashtbl->size)++])= hash;
+	/* Sort when inserting. */
+	size_t i=0;
+	for(i=0; i<(hashtbl->size); i++){
+		if(hashtbl->hashes[i]->key > hash->key) break;}
+	memmove(hashtbl->hashes+i+1, hashtbl->hashes+i, sizeof(Hash*)*((hashtbl->size)-i));
+	(hashtbl->hashes[i])= hash;
+	(hashtbl->size)++;
+	return hashtbl;
+}
+HashTable*add_data_to_hashtbl(HashTable*hashtbl, void*data, Type type){
+	if(!hashtbl) return NULL;
+	if(!data) return hashtbl;
+
+	Hash*hash= mkhash(data, type);
+	if(!hash) return hashtbl;
+
+	if(!add_hash_to_hashtbl(hashtbl, hash)){
+		rmhash(hash); return hashtbl;}
+
 	return hashtbl;
 }
 
 /* Find hash from hashtable. */
 Hash*search_hashtbl_by_key(HashTable*hashtbl, uint64_t key){
 	if(!hashtbl) return NULL;
-	for(size_t i=0; i<(hashtbl->size); i++){
-		if(hashtbl->hashes[i]->key == key) return hashtbl->hashes[i];}
+
+	size_t left= 0, right= (hashtbl->size)-1;
+	
+	while(left<=right){
+		size_t mid= (left+right)/2;
+		if(hashtbl->hashes[mid]->key == key) return (hashtbl->hashes[mid]);
+		else if(hashtbl->hashes[mid]->key < key) left= mid+1;
+		else right= mid-1;
+	}
+
 	return NULL;
+}
+uint64_t search_hashtbl_by_data(HashTable*hashtbl, void*data, Type type){
+	if(!hashtbl) return 0;
+	if(!data) return 0;
+
+	Hash*hash2search= mkhash(data, type);
+	if(!hash2search) return 0;
+
+	Hash*hash2cmp= search_hashtbl_by_key(hashtbl, hash2search->key);
+	if(!hash2cmp) return 0;
+
+	rmhash(hash2search);
+	
+	return (hash2cmp->key);
 }
 
 /* Get the type and data from a key. */
@@ -71,7 +111,7 @@ void*get_data_from_hash(Hash*hash){
 	return (hash->data);
 }
 
-/* Print hashtable. */
+/* Print hash and hashtable. */
 int printhashtbl(HashTable*hashtbl){
 	if(!hashtbl || !hashtbl->hashes) return 1;
 	printf("INFO OF HASHTABLE %p\n", hashtbl);
@@ -91,6 +131,23 @@ int printhashtbl(HashTable*hashtbl){
 				printf("    %3zu : 0x%016lx : \"%s\"\n", (i+1), (hashtbl->hashes[i]->key), data);}
 		}
 	}
+	printf("\n");
+	return 0;
+}
+int printhash(Hash*hash){
+	if(!hash) return 1;
+	printf("INFO OF HASH %p\n", hash);
+	printf("  Key : 0x%016lx\n", (hash->key));
+	printf("  Type : 0x%02x\n", (hash->type));
+	if((hash->type) == INTEGER){
+		int*data= (hash->data);
+		printf("  Data : %d\n", *data);}
+	else if((hash->type) == REAL){
+		double*data= (hash->data);
+		printf("  Data : %lf\n", *data);}
+	else if((hash->type) == STRING){
+		char*data= (hash->data);
+		printf("  Data : \"%s\"\n", data);}
 	printf("\n");
 	return 0;
 }

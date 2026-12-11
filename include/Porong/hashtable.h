@@ -29,17 +29,20 @@ Hash*mkhash(void*data, Type type);
 HashTable*mkhashtbl(void);
 
 /* Add a hash to hashtable. */
-HashTable*add2hashtbl(HashTable*hashtbl, Hash*hash);
+HashTable*add_hash_to_hashtbl(HashTable*hashtbl, Hash*hash);
+HashTable*add_data_to_hashtbl(HashTable*hashtbl, void*data, Type type);
 
 /* Find hash from hashtable. */
 Hash*search_hashtbl_by_key(HashTable*hashtbl, uint64_t key);
+uint64_t search_hashtbl_by_data(HashTable*hashtbl, void*data, Type type);
 
 /* Get the type and data from a key. */
 Type get_type_from_hash(Hash*hash);
 void*get_data_from_hash(Hash*hash);
 
-/* Print hashtable. */
+/* Print hash and hashtable. */
 int printhashtbl(HashTable*hashtbl);
+int printhash(Hash*hash);
 
 /* Destroyers */
 void rmhash(Hash*hash);

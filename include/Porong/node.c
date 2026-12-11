@@ -39,7 +39,7 @@ int printnode(Node*node){
 	if((node->n_relateds)==0) printf("  (No Related Nodes.)\n");
 	else printf("  Related Nodes\n");
 	for(size_t i=0; i<(node->n_relateds); i++)
-		printf("    %3zu : %p\n", (i+1), (node->relateds[i]));
+		printf("    %3zu : %p (0x%016lx)\n", (i+1), (node->relateds[i]), (node->relateds[i]->data_id));
 	printf("\n");
 	return 0;
 }

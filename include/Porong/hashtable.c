@@ -2,17 +2,26 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 /* Internals */
-static int32_t genid(void);
+static uint64_t genid(void);
+static uint64_t genhash(const void*data, size_t len);
 
 /* Constructors */
 Hash*mkhash(void*data, Type type){
 	if(!data) return NULL;
 	Hash*hash= malloc(sizeof(Hash));
 	if(!hash) return NULL;
-	(hash->key)= genid();
 	(hash->type)= type;
+	if(type == NONE)
+		(hash->key)= 0;
+	else if(type == INTEGER)
+		(hash->key)= genhash(data, sizeof(int));
+	else if(type == REAL)
+		(hash->key)= genhash(data, sizeof(double));
+	else if(type == STRING)
+		(hash->key)= genhash(data, strlen((const char*)data));
 	(hash->data)= data;
 	return hash;
 }
@@ -45,7 +54,7 @@ HashTable*add2hashtbl(HashTable*hashtbl, Hash*hash){
 }
 
 /* Find hash from hashtable. */
-Hash*search_hashtbl_by_key(HashTable*hashtbl, int32_t key){
+Hash*search_hashtbl_by_key(HashTable*hashtbl, uint64_t key){
 	if(!hashtbl) return NULL;
 	for(size_t i=0; i<(hashtbl->size); i++){
 		if(hashtbl->hashes[i]->key == key) return hashtbl->hashes[i];}
@@ -73,13 +82,13 @@ int printhashtbl(HashTable*hashtbl){
 		if(hashtbl->hashes[i]){
 			if(hashtbl->hashes[i]->type == INTEGER){
 				int*data= (hashtbl->hashes[i]->data);
-				printf("    %3zu : 0x%08x : %d\n", (i+1), (hashtbl->hashes[i]->key), *data);}
+				printf("    %3zu : 0x%016lx : %d\n", (i+1), (hashtbl->hashes[i]->key), *data);}
 			else if(hashtbl->hashes[i]->type == REAL){
 				double*data= (hashtbl->hashes[i]->data);
-				printf("    %3zu : 0x%08x : %lf\n", (i+1), (hashtbl->hashes[i]->key), *data);}
+				printf("    %3zu : 0x%016lx : %lf\n", (i+1), (hashtbl->hashes[i]->key), *data);}
 			else if(hashtbl->hashes[i]->type == STRING){
 				char*data= (hashtbl->hashes[i]->data);
-				printf("    %3zu : 0x%08x : \"%s\"\n", (i+1), (hashtbl->hashes[i]->key), data);}
+				printf("    %3zu : 0x%016lx : \"%s\"\n", (i+1), (hashtbl->hashes[i]->key), data);}
 		}
 	}
 	printf("\n");
@@ -105,7 +114,19 @@ void rmhashtbl(HashTable*hashtbl){
 }
 
 /* [Internal] Generate sequential ID. */
-static int32_t genid(void){
-	static int32_t id= 0;
+static uint64_t genid(void){
+	static uint64_t id= 0;
 	return ++id;
+}
+/* [Internal] Generate FNV-1a (64-bit) hash. */
+static uint64_t genhash(const void*data, size_t len){
+	const uint8_t*bytes= (const uint8_t*)data;
+	uint64_t hash= 14695981039346656037ULL;		/* FNV offset basis. */
+	const uint64_t prime= 1099511628211ULL;		/* FNV prime. */
+	
+	for(size_t i=0; i<len; i++){
+		hash^= bytes[i];
+		hash*= prime;}
+
+	return hash;
 }

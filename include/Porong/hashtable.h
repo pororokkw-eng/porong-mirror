@@ -15,7 +15,7 @@ typedef enum{
 } Type;
 
 struct PORONG_TYPE_HASH{
-	int32_t key;
+	uint64_t key;
 	Type type;
 	void*data;
 };
@@ -32,7 +32,7 @@ HashTable*mkhashtbl(void);
 HashTable*add2hashtbl(HashTable*hashtbl, Hash*hash);
 
 /* Find hash from hashtable. */
-Hash*search_hashtbl_by_key(HashTable*hashtbl, int32_t key);
+Hash*search_hashtbl_by_key(HashTable*hashtbl, uint64_t key);
 
 /* Get the type and data from a key. */
 Type get_type_from_hash(Hash*hash);

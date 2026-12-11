@@ -12,13 +12,13 @@
 typedef struct PORONG_TYPE_NODE Node;
 
 struct PORONG_TYPE_NODE{
-	int32_t data_id;
+	uint64_t data_id;
 	size_t n_relateds;
 	Node**relateds;
 };
 
 /* Constructor */
-Node*mknode(int32_t data_id, size_t n_relateds, ...);
+Node*mknode(uint64_t data_id, size_t n_relateds, ...);
 
 /* Print info of a node. */
 int printnode(Node*node);

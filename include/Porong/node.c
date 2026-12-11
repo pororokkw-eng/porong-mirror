@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 /* Constructor */
-Node*mknode(int32_t data_id, size_t n_relateds, ...){
+Node*mknode(uint64_t data_id, size_t n_relateds, ...){
 	Node*node= malloc(sizeof(Node));
 	if(!node) return NULL;
 	(node->data_id)= data_id;
@@ -34,9 +34,9 @@ Node*mknode(int32_t data_id, size_t n_relateds, ...){
 int printnode(Node*node){
 	if(!node || !node->relateds) return 1;
 	printf("INFO OF NODE %p\n", node);
-	printf("  DataID : 0x%08x\n", (node->data_id));
+	printf("  DataID : 0x%016lx\n", (node->data_id));
 	printf("  Number of Related Nodes : %zu\n", (node->n_relateds));
-	if((node->n_relateds)==0) printf("  No Related Nodes.\n");
+	if((node->n_relateds)==0) printf("  (No Related Nodes.)\n");
 	else printf("  Related Nodes\n");
 	for(size_t i=0; i<(node->n_relateds); i++)
 		printf("    %3zu : %p\n", (i+1), (node->relateds[i]));

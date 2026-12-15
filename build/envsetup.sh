@@ -1,10 +1,10 @@
 #!/bin/sh
 
-commit() {
-	git add .
-	git commit -m "${1:-Nothing Special...}"
-	git push
-}
+# commit() {
+# 	git add .
+# 	git commit -m "${1:-Nothing Special...}"
+# 	git push
+# }
 
 gitstat() {
 	git fetch
@@ -13,7 +13,7 @@ gitstat() {
 
 alias m='make'
 
-alias gitstat='git status'
+# alias gitstat='git status'
 
 alias tree='tree -F'
 alias dirtree='tree -d'

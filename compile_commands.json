@@ -7,46 +7,91 @@
       "-Iinclude",
       "-g3",
       "-O0",
+      "-fsanitize=address,undefined",
       "-c",
       "-fPIC",
       "-o",
-      "out/x86_64/obj/matrix.o",
-      "include/Porong/matrix.c"
+      "out/aarch64/obj/graph.o",
+      "include/Porong/graph.c"
     ],
     "directory": "/home/pororo/repo/porong",
-    "file": "/home/pororo/repo/porong/include/Porong/matrix.c",
-    "output": "/home/pororo/repo/porong/out/x86_64/obj/matrix.o"
-  },
-  {
-    "arguments": [
-      "/usr/bin/nvcc",
-      "-c",
-      "-Xcompiler",
-      "-fPIC",
-      "-Iinclude",
-      "-o",
-      "out/x86_64/obj/cuda_matrix.o",
-      "include/Porong/matrix.cu"
-    ],
-    "directory": "/home/pororo/repo/porong",
-    "file": "/home/pororo/repo/porong/include/Porong/matrix.cu",
-    "output": "/home/pororo/repo/porong/out/x86_64/obj/cuda_matrix.o"
+    "file": "/home/pororo/repo/porong/include/Porong/graph.c",
+    "output": "/home/pororo/repo/porong/out/aarch64/obj/graph.o"
   },
   {
     "arguments": [
       "/usr/bin/gcc",
-      "-c",
       "-Wall",
       "-Wextra",
       "-Iinclude",
       "-g3",
       "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC",
       "-o",
-      "out/x86_64/bin/hello-matrix",
-      "src/test/hello-matrix.c"
+      "out/aarch64/obj/hashtable.o",
+      "include/Porong/hashtable.c"
     ],
     "directory": "/home/pororo/repo/porong",
-    "file": "/home/pororo/repo/porong/src/test/hello-matrix.c",
-    "output": "/home/pororo/repo/porong/out/x86_64/bin/hello-matrix"
+    "file": "/home/pororo/repo/porong/include/Porong/hashtable.c",
+    "output": "/home/pororo/repo/porong/out/aarch64/obj/hashtable.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-c",
+      "-fPIC",
+      "-o",
+      "out/aarch64/obj/node.o",
+      "include/Porong/node.c"
+    ],
+    "directory": "/home/pororo/repo/porong",
+    "file": "/home/pororo/repo/porong/include/Porong/node.c",
+    "output": "/home/pororo/repo/porong/out/aarch64/obj/node.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Iinclude",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-o",
+      "out/aarch64/bin/hello-node",
+      "src/tests/hello-node.c"
+    ],
+    "directory": "/home/pororo/repo/porong",
+    "file": "/home/pororo/repo/porong/src/tests/hello-node.c",
+    "output": "/home/pororo/repo/porong/out/aarch64/bin/hello-node"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Iinclude",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-g3",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-o",
+      "out/aarch64/bin/hello-graph",
+      "src/tests/hello-graph.c"
+    ],
+    "directory": "/home/pororo/repo/porong",
+    "file": "/home/pororo/repo/porong/src/tests/hello-graph.c",
+    "output": "/home/pororo/repo/porong/out/aarch64/bin/hello-graph"
   }
 ]

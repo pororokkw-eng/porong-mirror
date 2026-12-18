@@ -38,7 +38,7 @@ MODOBJS = $(patsubst modules/%.c, $(OBJDIR)/%.o, $(MODSRCS))
 
 .PHONY: all clean
 
-all: prepare libporong.so tests
+all: prepare libporong.so
 
 prepare:
 	mkdir -p $(OBJDIR)

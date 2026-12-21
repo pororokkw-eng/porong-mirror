@@ -5,3 +5,5 @@ out/
 .cache
 
 md2man.sh
+
+/compile_commands.json

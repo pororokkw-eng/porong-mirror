@@ -1,9 +1,13 @@
 out/
+vm/
+build/
 
 **/*.swp
 
 .cache
+.bak
 
 md2man.sh
+uefi.log
 
 /compile_commands.json

@@ -5,13 +5,13 @@ CC := clang
 LD := lld-link
 
 BUILD_DIR := build
-EFI_SRC := boot/efi_main.c
+EFI_SRC := src/efi_main.c
 EFI_OBJ := $(BUILD_DIR)/efi_main.obj
 EFI_BIN := $(BUILD_DIR)/BOOTX64.EFI
 KERNEL_ELF := $(BUILD_DIR)/kernel.elf
 IMG_OUT := vm/AP/AP.img
 IMG_SIZE := 64M
-MAKE_IMG_SCRIPT := ./scripts/make_ap_img.sh
+MAKE_IMG_SCRIPT := ./scripts/mkapimg.sh
 
 EFI_CFLAGS := \
 	--target=x86_64-unknown-windows \
@@ -34,7 +34,7 @@ all: img
 efi: $(EFI_BIN)
 
 $(EFI_OBJ): $(EFI_SRC) | $(BUILD_DIR)
-	$(CC) $(EFI_CFLAGS) -c $< -o $@
+	$(CC) $(EFI_CFLAGS) -c $< -o $@ -Iinclude/
 
 $(EFI_BIN): $(EFI_OBJ)
 	$(LD) $(EFI_LDFLAGS) -out:$@ $<

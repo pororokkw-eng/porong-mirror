@@ -43,6 +43,8 @@ nptr = nptr->next;
 
 ## 3. Algorithms for linked list
 
+Index is 1-based.
+
 1. Append a node after the last of a list:
 
 ```text
@@ -98,7 +100,7 @@ ALGORITHM AppendNode(L, X, I)   BEGIN
     FOR i := 1 TO I   DO
         ▷ If i > n, it returns ERROR.
         IF p = ∅   THEN
-            RETURN ⊥   ▷ Overflow.
+            RETURN ⊥(Overflow)
         FI
         p ← p.next
     DONE
@@ -116,11 +118,11 @@ END
 
 ```text
 ALGORITHM ReversedLinkedList(L)   BEGIN
-    ▷ L := Linked List.
+    ▷ L := Linked list.
 
-    ▷ Assumes that the list L is not empty.
+    ▷ Assume that the list L is not empty.
     IF L = ∅  THEN
-        RETURN ⊥
+        RETURN ⊥(Empty)
     FI
 
     LET p := L
@@ -141,3 +143,102 @@ ALGORITHM ReversedLinkedList(L)   BEGIN
     RETURN L
 END
 ```
+
+5. Search node by its value. (Returns the first matching node.)
+
+```text
+ALGORITHM SearchNodeByValue(L, V)   BEGIN
+    ▷ L := Linked list.
+    ▷ V := Value(Data).
+
+    ▷ Assume that the list L is not empty.
+    IF L = ∅   THEN
+        RETURN ⊥(Empty)
+    FI
+
+    LET p := L
+
+    WHILE p ≠ ∅   DO
+        IF p.data = V   THEN
+            RETURN p
+        FI
+        p ← p.next
+    DONE
+
+    RETURN ⊥(NotFound)
+END
+```
+
+6. Get the length of a linked list.
+
+```text
+ALGORITHM Length(L)   BEGIN
+    ▷ L := Linked list.
+
+    ▷ Variable for length.
+    LET l := 0
+    ▷ Variable for node.
+    LET p := L
+
+    WHILE p ≠ ∅   DO
+        l ← l + 1
+        p ← p.next
+    DONE
+
+    RETURN l
+END
+```
+
+7. Delete the first node of a linked list.
+
+```text
+ALGORITHM DeleteFirst(L)   BEGIN
+    ▷ L := Head of linked list.
+
+    ▷ Assume that the list L is not empty.
+    IF L = ∅   THEN
+        RETURN ⊥(Empty)
+    FI
+
+    ▷ Temporary variable for the HEAD of L.
+    LET t := L
+
+    L ← L.next
+
+    ▷ DESTROY the original HEAD node.
+    DESTROY t
+
+    RETURN L
+END
+```
+
+8. Delete a node by value.
+
+```text
+ALGORITHM DeleteByValue(L, V)   BEGIN
+    ▷ L := Linked list.
+    ▷ V := Value(Data).
+
+    LET p := L
+    ▷ Temporary variable for prev node.
+    LET tp := ∅
+
+    WHILE p ≠ ∅   DO
+        IF p.data = V   THEN
+            IF tp = ∅   THEN
+                L ← p.next
+                DESTROY p
+            ELSE
+                tp.next ← p.next
+                DESTROY p
+            FI
+            RETURN L
+        FI
+        tp ← p
+        p ← p.next
+    DONE
+
+    RETURN ⊥(NotFound)  ▷ Node with V is not found. If L = ∅, also returns NotFound, since there's no node with V, too.
+END
+```
+

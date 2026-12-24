@@ -1,9 +1,9 @@
 ---
 course: 26-winter_linked-list
-tier: 3
+tier: 2
 status: reading
 sources:
-  - "Data Structures Fundamentals, Ch. 4, pp. 31-64"
+  - "Data Structures Fundamentals, (Md. Rafiqul Islam, Ph.D), Ch. 4, pp. 31-64"
 related_specs: []
 related_src: []
 created: 2026-12-24 11:03
@@ -14,7 +14,7 @@ updated: 2026-12-24 12:32
 
 ## 1. Core Definitions & Assumptions
 
-- **Linked list** is a uncontinuous list of data items. To store a list uncontinuously, each item should have information of other item(s), or **link** of the list. So, each item of the linked list has the information of the next item, or **link to the next item**.
+- **Linked list** is a non-continuous list of data items. To store a list non-continuously, each item should have information of other item(s), or **link** of the list. So, each item of the linked list has the information of the next item, or **link to the next item**.
 
 ```text
 +==========+======+    +==========+======+    +==========+======+
@@ -49,6 +49,11 @@ nptr = nptr->next;
 ALGORITHM AppendNodeAtLast(L, X)   BEGIN
     ▷ L := Linked list.
     ▷ X := Node to append.
+
+    ▷ If list L is empty, return X as the HEAD of a new linked list.
+    IF L = ∅   THEN
+        RETURN X
+    FI
 
     LET p := L
 
@@ -85,7 +90,7 @@ END
 ALGORITHM AppendNode(L, X, I)   BEGIN
     ▷ L := Linked list.
     ▷ X := Node to insert.
-    ▷ I := Index where X is append.
+    ▷ I := Index where X is appended.
 
     LET p := L
 
@@ -107,29 +112,32 @@ ALGORITHM AppendNode(L, X, I)   BEGIN
 END
 ```
 
-4. Reversal linked list.
+4. Reverse a linked list.
 
 ```text
-ALGORITHM ReversalLinkedList(L)   BEGIN
+ALGORITHM ReversedLinkedList(L)   BEGIN
     ▷ L := Linked List.
+
+    ▷ Assumes that the list L is not empty.
+    IF L = ∅  THEN
+        RETURN ⊥
+    FI
 
     LET p := L
     ▷ Temporary node for prev node.
     LET tp := ∅
-    ▷ Temporary node for next node.
-    LET tn := p.next
 
     ▷ Reversing.
     WHILE p ≠ ∅   DO
+        LET tn := p.next
         p->next ← tp
-        ▷ Shifting the node pointers.
         tp ← p
         p ← tn
-        tn ← tn.next
     DONE
 
-    ▷ Return p, or the first node after reversing.
-    RETURN p
+    ▷ Assign tp to L.
+    L ← tp
+
+    RETURN L
 END
 ```
-

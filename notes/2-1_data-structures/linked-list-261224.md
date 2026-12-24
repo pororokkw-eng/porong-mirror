@@ -66,7 +66,6 @@ ALGORITHM AppendNodeAtLast(L, X)   BEGIN
 
     ▷ Assign the node X to the next of the last.
     p.next ← X
-    X.next ← ∅
 
     RETURN L
 END

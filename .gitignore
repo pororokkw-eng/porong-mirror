@@ -10,3 +10,4 @@ include/Limine/
 .bak
 
 /compile_commands.json
+/docs/Limine/PROTOCOL.md

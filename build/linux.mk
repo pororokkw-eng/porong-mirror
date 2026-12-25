@@ -5,21 +5,22 @@ CFLAGS_DEBUG   := -O0 -g3
 CFLAGS_SANITIZ := -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all
 CFLAGS_INCLUDE := -Iinclude
 
-ARCH   := $(shell uname -m)
-OS     := linux
-OUTDIR := out
+ARCH   ?= $(shell uname -m)
+OUTDIR ?= out
 
-.PHONY: all tests tools clean
+LINUX_TARGET_DIR := $(OUTDIR)/linux/$(ARCH)
+
+.PHONY: all tests tools clean-linux
 
 all:
-	mkdir -p $(OUTDIR)/$(OS)-$(ARCH)/
+	mkdir -p $(LINUX_TARGET_DIR)/
 
 tests:
-	mkdir -p $(OUTDIR)/$(OS)-$(ARCH)/
+	mkdir -p $(LINUX_TARGET_DIR)/
 
 tools:
-	ninja -C out/todo-suite
-	ninja -C out/todo-suite install
+	ninja -C $(OUTDIR)/todo-suite
+	ninja -C $(OUTDIR)/todo-suite install
 
-clean:
-	rm -rf $(OUTDIR)/
+clean-linux:
+	rm -rf $(LINUX_TARGET_DIR)/

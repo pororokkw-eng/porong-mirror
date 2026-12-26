@@ -1,6 +1,7 @@
 out/
 tools/
 boot/
+files/
 
 include/Limine/
 

@@ -1,5 +1,5 @@
 ---
-spec_family: posix | rfc | isa | vendor-doc
+spec_family: posix | uefi | fat | ...
 spec_id: "<e.g., POSIX.1-2024 / RFC 9293>"
 section: "<e.g., Section 3.10.2>"
 status: reading | drafted | verified

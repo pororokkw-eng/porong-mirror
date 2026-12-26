@@ -11,11 +11,10 @@ MSVC_TARGET_DIR := $(OUTDIR)/msvc/$(ARCH)
 
 .PHONY: all-msvc tests-msvc check-msvc clean-msvc
 
-all-msvc:
-	mkdir -p $(MSVC_TARGET_DIR)/
+all-msvc: tests-msvc
 
-tests-msvc:
-	mkdir -p $(MSVC_TARGET_DIR)/
+tests-msvc: check-msvc
+	mkdir -p $(MSVC_TARGET_DIR)/obj/
 
 check-msvc: all-msvc
 	@echo "Checking MSVC compatibility with $(CL)..."

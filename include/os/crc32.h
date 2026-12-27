@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-static inline uint32_t generate_crc32(
+static inline uint32_t calc_crc32(
 		const uint8_t*	data,
 		size_t		length){
 	uint32_t crc= 0xffffffffu;

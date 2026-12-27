@@ -54,7 +54,7 @@ struct gpt_hdr{
 	uint64_t	partition_entry_lba;		/* starting LBA of the GUID Partition Entry arrary. */
 	uint32_t	number_of_partition_entries;
 	uint32_t	size_of_partition_entry;	/* 128 × 2𝑛 ; 𝑛 ∈ ℕ */
-	uint32_t	partition_entry_crc32;		/* CRC32 for GPT Partition Entry array. Started from PartitionEntryLBA.
+	uint32_t	partition_entry_crc32;		/* CRC32 for GPT Partition Entry array. Starting from PartitionEntryLBA.
 							   Length = NumberOfPartitionEntries × SizeOfPartitionEntry. */
 	uint8_t		reserved2[BLOCK_SIZE-92];	/* Must be zero. */
 };
@@ -85,13 +85,14 @@ struct gpt_pe{
 size_t get_total_lbas(size_t total_bytes, size_t sector_size);
 
 /* Write a blank disk image. */
-int write_empty_disk(
-		const size_t size,
+int format_disk_null(
+		const size_t disksize,
 		char*	     outpath);
 
 /* Write an empty GPT disk image. */
 int init_gpt_disk(
-		const size_t size,
-		char*	     outpath);
+		const size_t disksize,
+		char*	     outpath,
+		bool         format);
 
 #endif

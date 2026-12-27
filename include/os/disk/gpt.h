@@ -2,6 +2,7 @@
 #define OS_DISK_GPT_H
 
 #include "os/uefi/types.h"
+#include <stddef.h>
 
 #define BLOCK_SIZE 512u
 #define GPT_ENTRIES 128u
@@ -10,8 +11,8 @@
 
 struct pmbr_pr;			/* Protective MBR Parition Record --> UEFI Spec 5.2.3 */
 struct pmbr;			/* Protective MBR --> UEFI Spec 5.2.3 */
-struct gpt_header;		/* GPT Header --> UEFI Spec 5.3.2 */
-struct gpt_partition_entry;	/* GPT Partition Entry --> UEFI Spec 5.3.3 */
+struct gpt_hdr;			/* GPT Header --> UEFI Spec 5.3.2 */
+struct gpt_pe;			/* GPT Partition Entry --> UEFI Spec 5.3.3 */
 
 #pragma pack(push, 1)
 struct pmbr_pr{
@@ -39,7 +40,7 @@ struct pmbr{
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct gpt_header{
+struct gpt_hdr{
 	uint64_t	signature;			/* 0x5452415020494645: "EFI PART" in 64-bit. */
 	uint32_t	revision;			/* 0x00010000: Version 1.0. */
 	uint32_t	header_size;			/* 92 ≤ HeaderSize ≤ LogicalBlockSize */
@@ -53,14 +54,14 @@ struct gpt_header{
 	uint64_t	partition_entry_lba;		/* starting LBA of the GUID Partition Entry arrary. */
 	uint32_t	number_of_partition_entries;
 	uint32_t	size_of_partition_entry;	/* 128 × 2𝑛 ; 𝑛 ∈ ℕ */
-	uint32_t	partition_entry_crc32;		/* CRC32 for GPT Partition Entry array. Started PartitionEntryLBA.
+	uint32_t	partition_entry_crc32;		/* CRC32 for GPT Partition Entry array. Started from PartitionEntryLBA.
 							   Length = NumberOfPartitionEntries × SizeOfPartitionEntry. */
 	uint8_t		reserved2[BLOCK_SIZE-92];	/* Must be zero. */
 };
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct gpt_partition_entry{
+struct gpt_pe{
 	struct efi_guid	partition_type_guid;		/* GUID for type and purpose.
 							   00000000-0000-0000-0000-000000000000 : unused partition.
 							   C12A7328-F81F-11D2-BA4B-00A0C93EC93B : EFI system partition.
@@ -80,5 +81,17 @@ struct gpt_partition_entry{
 	uint8_t		reserved[GPT_ENTRY_SIZE-128];	/* Must be zero. */
 };
 #pragma pack(pop)
+
+size_t get_total_lbas(size_t total_bytes, size_t sector_size);
+
+/* Write a blank disk image. */
+int write_empty_disk(
+		const size_t size,
+		char*	     outpath);
+
+/* Write an empty GPT disk image. */
+int init_gpt_disk(
+		const size_t size,
+		char*	     outpath);
 
 #endif

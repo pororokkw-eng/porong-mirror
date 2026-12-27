@@ -19,7 +19,7 @@ tests-linux:
 
 tools:
 	mkdir -p $(LINUX_TARGET_DIR)/bin/
-	$(CC) $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZ) $(CFLAGS_INCLUDE) src/os/disks/mkimg.c -o $(LINUX_TARGET_DIR)/bin/mkimg
+	$(CC) $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZ) $(CFLAGS_INCLUDE) src/tools/img-manager/mkimg.c src/tools/img-manager/gpt.c -o $(LINUX_TARGET_DIR)/bin/mkimg -lm
 
 todo:
 	ninja -C $(OUTDIR)/todo-suite

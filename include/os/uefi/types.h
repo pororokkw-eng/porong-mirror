@@ -26,8 +26,8 @@ static inline   struct efi_guid   generate_guid(void){
 
 	close(fd);
 
-	guid->data3 = (guid->data3 & 0x0FFF) | 0x4000;
-	guid->data4[0] = (guid->data4[0] & 0x3F) | 0x80;
+	guid.data3 = (guid.data3 & 0x0FFF) | 0x4000;
+	guid.data4[0] = (guid.data4[0] & 0x3F) | 0x80;
 
 	return guid;
 }

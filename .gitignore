@@ -2,13 +2,10 @@ out/
 tools/
 boot/
 files/
-
-include/Limine/
+src/linux/
 
 **/*.swp
 
 .cache
 .bak
 
-/compile_commands.json
-/docs/Limine/PROTOCOL.md

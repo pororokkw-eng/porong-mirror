@@ -15,18 +15,19 @@ A 5-year personal CS laboratory monorepo centered on **kernels, system calls, al
 
 ```text
 .
-├── Makefile            # Root entry point (includes build/linux.mk)
-├── build/              # Platform build definitions (e.g., linux.mk)
-├── docs/               # Charter, README, syllabus map, and templates
-├── include/            # Shared C/C++ headers
-├── notes/              # Coursework notes (<year>-<term>_<topic>)
-├── scripts/            # Helper scripts for builds, checks, and logs
-├── spec-reading/       # Primary spec reading logs (POSIX, RFC, ISA)
+├── Makefile            # Root entry point (includes build/linux.mk).
+├── build/              # Platform build definitions (e.g., linux.mk).
+├── boot/               # VM files.
+├── docs/               # Charter, README, syllabus map, and templates.
+├── include/            # Shared C/C++ headers.
+├── notes/              # Coursework notes (<year>-<term>_<topic>).
+├── scripts/            # Helper scripts for builds, checks, and logs.
+├── spec-reading/       # Primary spec reading logs (POSIX, RFC, ISA).
 └── src/
-    ├── kernel/         # Mini-OS kernel components (boot, mm, sched, syscall, fs, net)
-    ├── modules/        # Standalone coursework labs (allocators, simulators, parsers)
-    ├── tests/          # Unit and integration tests
-    └── user/           # Minimal userspace library, shell, and utilities
+    ├── assignments/    # Assignments for regular semesters.
+    ├── linux/          # Linux source code. Excluded from Git.
+    ├── tests/          # Unit and integration tests.
+    └── tools/          # Tools. (Refer to `src/tools/README.md` for details.)
 ```
 
 Build artifacts are placed in `out/<os>-<arch>/` and excluded from version control.
@@ -36,6 +37,7 @@ Build artifacts are placed in `out/<os>-<arch>/` and excluded from version contr
 ```bash
 make all        # Prepare build output directory and compile targets
 make tests      # Build and run test suites
+make tools      # Build tool suites.
 make clean      # Clean all outputs
 ```
 

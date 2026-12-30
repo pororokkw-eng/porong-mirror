@@ -4,7 +4,7 @@ A 5-year personal CS laboratory monorepo centered on **kernels, system calls, al
 
 `porong` serves simultaneously as:
 1. A **coursework notebook** grounded in original English textbooks and primary specifications (`notes/`, `spec-reading/`).
-2. A **reproducible lab** where the repository root acts as the build and test entry point for a custom mini-OS and system utilities (`src/`, `Makefile`).
+2. A **reproducible lab** where the repository root acts as the build and test entry point for a computer security test bed (`src/`, `Makefile`).
 
 ## Design Rules
 
@@ -14,14 +14,22 @@ A 5-year personal CS laboratory monorepo centered on **kernels, system calls, al
 ## Repository Layout
 
 ```text
-.
+./
 ├── Makefile            # Root entry point (includes build/linux.mk).
-├── build/              # Platform build definitions (e.g., linux.mk).
+├── build/              # Per-platform build definitions.
+│   ├── linux.mk        # Makefile for Linux.
+│   └── msvc.mk         # Makefile for MSVC.
 ├── boot/               # VM files.
 ├── docs/               # Charter, README, syllabus map, and templates.
+│   ├── CHARTER.md
+│   ├── README.md
+│   ├── syllabus-map.md
+│   └── templates/      # Template markdown files. (for notes, etc..)
+├── files/              # Data files.
 ├── include/            # Shared C/C++ headers.
 ├── notes/              # Coursework notes (<year>-<term>_<topic>).
 ├── scripts/            # Helper scripts for builds, checks, and logs.
+│   └── envsetuo.sh     # Initialize shell environment for the project.
 ├── spec-reading/       # Primary spec reading logs (POSIX, RFC, ISA).
 └── src/
     ├── assignments/    # Assignments for regular semesters.
@@ -35,12 +43,13 @@ Build artifacts are placed in `out/<os>-<arch>/` and excluded from version contr
 ## Quick Start
 
 ```bash
-make all        # Prepare build output directory and compile targets
-make tests      # Build and run test suites
+make all        # Prepare build output directory and compile targets.
+make tests      # Build and run test suites.
 make tools      # Build tool suites.
-make clean      # Clean all outputs
+make clean      # Clean all outputs.
 ```
 
 ## Course Mapping
 
 See `docs/syllabus-map.md` for the mapping between university courses and directories in `notes/`, `spec-reading/`, and `src/`.
+

@@ -10,14 +10,28 @@ OUTDIR ?= out
 
 LINUX_TARGET_DIR := $(OUTDIR)/linux/$(ARCH)
 
-.PHONY: all-linux tests-linux tools todo clean-linux
+MOD_SRCS := $(wildcard src/modules/*.c)
+LINUX_MOD_OBJS := $(patsubst src/modules/%.c, $(LINUX_TARGET_DIR)/obj/%.o, $(MOD_SRCS))
 
-all-linux: tools tests-linux
+TEST_SRCS := $(wildcard src/tests/*.c)
+LINUX_TEST_BINS := $(patsubst src/tests/%.c, $(LINUX_TARGET_DIR)/bin/%, $(TEST_SRCS))
 
-tests-linux:
+.PHONY: all-linux tests-linux tools-linux todo clean-linux
+
+all-linux: tools-linux tests-linux
+
+tests-linux: $(LINUX_TEST_BINS)
+	mkdir -p $(LINUX_TARGET_DIR)/bin/
+
+$(LINUX_TARGET_DIR)/obj/%.o: src/modules/%.c
 	mkdir -p $(LINUX_TARGET_DIR)/obj/
+	$(CC) -c $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZ) $(CFLAGS_INCLUDE) $< -o $@
 
-tools:
+$(LINUX_TARGET_DIR)/bin/%: src/tests/%.c $(LINUX_MOD_OBJS)
+	mkdir -p $(LINUX_TARGET_DIR)/bin/
+	$(CC) $(CFLAGS_COMMON) $(CFLAGS_DEBUG) $(CFLAGS_SANITIZ) $(CFLAGS_INCLUDE) $< $(LINUX_MOD_OBJS) -o $@
+
+tools-linux: $(LINUX_MOD_OBJS)
 	mkdir -p $(LINUX_TARGET_DIR)/bin/
 
 todo:

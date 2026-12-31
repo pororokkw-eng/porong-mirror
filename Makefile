@@ -10,5 +10,7 @@ include build/msvc.mk
 
 tests: tests-linux tests-msvc
 
+tools: tools-linux tools-msvc
+
 clean:
 	rm -rf $(OUTDIR)/

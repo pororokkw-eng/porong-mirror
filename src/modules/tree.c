@@ -45,7 +45,6 @@ int print_tree(struct treenode *root){
 	struct stack path= init_stack();
 	struct stack last= init_stack();
 	push(&path, (void*)root);
-	// push(&last, (void*)root);
 	size_t level= 1;
 	printf("+ %p\n", root);
 	while(level>=1){

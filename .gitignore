@@ -2,7 +2,7 @@ out/
 tools/
 boot/
 files/
-src/linux/
+src/linux*/
 
 **/*.swp
 

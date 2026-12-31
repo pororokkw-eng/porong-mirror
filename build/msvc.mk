@@ -1,6 +1,6 @@
 CL := cl
 
-CLFLAGS_COMMON  := /nologo /W4 /WX /utf-8
+CLFLAGS_COMMON  := /nologo /W4 /WX /utf-8 /std:clatest
 CLFLAGS_DEBUG   := /Od /Zi
 CLFLAGS_INCLUDE := /Iinclude
 

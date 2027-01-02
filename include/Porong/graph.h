@@ -1,5 +1,5 @@
-#ifndef PORONG_GRAPH_H
-#define PORONG_GRAPH_H
+#ifndef _PORONG_GRAPH_H
+#define _PORONG_GRAPH_H
 
 #include "Porong/linkedlist.h"
 
@@ -21,4 +21,4 @@ struct graphnode* create_new_graphnode(void* data);
 /* Destroyer */
 void destroy_graph(struct graphnode *node);
 
-#endif
+#endif  /* _PORONG_GRAPH_H */

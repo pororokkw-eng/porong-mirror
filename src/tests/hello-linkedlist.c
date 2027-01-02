@@ -3,14 +3,14 @@
 
 int main(void){
 	int data[]= {1, 2, 3, 4, 5, 6, 7, 8, 9};
-	struct linknode *list= new_linknode((void*)&data[0]);
+	struct linknode *list= create_new_linknode((void*)&data[0]);
 	if(!list) return 1;
 	printf("(main) Initialize linked list.\n");
 	print_linknode(list);
 
 	printf("(main) Append nodes. \n");
 	for(int i=0; i<7; i++){
-		struct linknode *node= new_linknode((void*)&data[i]);
+		struct linknode *node= create_new_linknode((void*)&data[i]);
 		print_linknode(node);
 		link_nodes(list, node);
 		print_linkedlist(list);
@@ -23,7 +23,7 @@ int main(void){
 	print_linkedlist(newlist);
 
 	printf("(main) Insert new node to the list. \n");
-	struct linknode *newnode= new_linknode((void*)&data[8]);
+	struct linknode *newnode= create_new_linknode((void*)&data[8]);
 	if(!newnode){
 		printf("(main) Error!\n");
 		printf("(main) Destroy the lists. \n");

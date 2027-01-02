@@ -39,6 +39,45 @@ int connect_treenodes(
 	return 0;
 }
 
+/* Search for a path from the tree. */
+struct linknode** search_tree(
+		struct treenode *root,
+		void* data,
+		size_t* n_found){
+	if(!root || !n_found) return NULL;
+	struct stack last= init_stack();
+	struct stack path= init_stack();
+	struct linknode** paths= malloc(sizeof(struct linknode*));
+	if(!paths) return NULL;
+	push(&path, (void*)root);
+	size_t level= 1;
+
+	while(level>=1){
+		struct treenode *tmp= get_top_stack(&last);
+		if(root->data == data){
+			print_stack(&path);
+		}
+		if(root->left && tmp != root->left && tmp != root->right){
+			level++;
+			push(&path, (void*)root->left);
+			root= root->left;
+		}
+		else if(root->right && tmp != root->right){
+			level++;
+			push(&path, (void*)root->right);
+			root= root->right;
+		}
+		else{
+			level--;
+			push(&last, (void*)root);
+			pop(&path);
+			root= (struct treenode*)get_top_stack(&path);
+		}
+	}
+
+	return paths;
+}
+
 /* Print the tree. */
 int print_tree(struct treenode *root){
 	if(!root) return 1;
@@ -70,6 +109,7 @@ int print_tree(struct treenode *root){
 			root= (struct treenode*)get_top_stack(&path);
 		}
 	}
+	printf("\n");
 	return 0;
 }
 

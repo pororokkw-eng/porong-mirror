@@ -10,7 +10,7 @@
 #include <stdlib.h>
 
 /* Constructor */
-struct linknode* new_linknode(void* data){
+struct linknode* create_new_linknode(void* data){
 	struct linknode *head= malloc(sizeof(struct linknode));
 	if(!head) return NULL;
 	head->data= data;

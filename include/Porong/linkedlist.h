@@ -1,5 +1,5 @@
-#ifndef PORONG_LINKEDLIST_H
-#define PORONG_LINKEDLIST_H
+#ifndef _PORONG_LINKEDLIST_H
+#define _PORONG_LINKEDLIST_H
 
 #include <stddef.h>
 
@@ -11,7 +11,7 @@ struct linknode{
 };
 
 /* Constructor */
-struct linknode* new_linknode(void* data);
+struct linknode* create_new_linknode(void* data);
 
 /* Link the linknodes. */
 int link_nodes(
@@ -39,4 +39,4 @@ int print_linknode(struct linknode *node);
 /* Destroyer */
 void destroy_linkedlist(struct linknode *head);
 
-#endif
+#endif  /* _PORONG_LINKEDLIST_H */

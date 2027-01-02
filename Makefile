@@ -13,4 +13,4 @@ tests: tests-linux tests-msvc
 tools: tools-linux tools-msvc
 
 clean:
-	rm -rf $(OUTDIR)/
+	@rm -rf $(OUTDIR)/
